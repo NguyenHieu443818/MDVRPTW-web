@@ -1,0 +1,63 @@
+/* Kế hoạch 13 tuần theo mục 7 của đề cương. Mỗi việc có id cố định (lưu đánh dấu trong localStorage).
+   t: việc; d: chi tiết; l: liên kết mục liên quan (tuỳ chọn). */
+window.DATA = window.DATA || {};
+DATA.plan = [
+  { wk: 'Tuần 1', title: 'Xây dựng đề cương khoá luận', out: 'Hoàn thành đề cương khoá luận tốt nghiệp',
+    tasks: [
+      { id: 'w1a', t: 'Đọc bài báo gốc (Wang và cộng sự, 2025)', d: 'Đọc phần giới thiệu, mô hình (Mục 3) và thuật toán (Mục 4). Ghi lại các ký hiệu và tham số ở Table 4, Table 15.', l: '#vrp' },
+      { id: 'w1b', t: 'Chốt phạm vi: dạng tĩnh, hai mục tiêu', d: 'Bỏ khách động, chi phí chèn IC và các ràng buộc chèn Eq. (39)–(48); giữ Eq. (15)–(38).', l: '#vrp' },
+      { id: 'w1c', t: 'Viết các mục của đề cương', d: 'Lý do chọn đề tài, mục tiêu, đối tượng và phạm vi, phương pháp, bố cục ba chương, kế hoạch, tài liệu tham khảo.' },
+      { id: 'w1d', t: 'Gặp giáo viên hướng dẫn, chỉnh sửa và nộp đề cương' },
+    ] },
+  { wk: 'Tuần 2 – 3', title: 'Tìm hiểu bài toán định tuyến xe đa kho giao – nhận có cửa sổ thời gian', out: 'Tổng hợp kiến thức về bài toán và mô hình toán học',
+    tasks: [
+      { id: 'w2a', t: 'Nắm các biến thể VRP', d: 'CVRP, VRPTW, MDVRP, VRPPD; vì sao bài toán NP-khó (bùng nổ tổ hợp).', l: '#vrp' },
+      { id: 'w2b', t: 'Hiểu kho DD/PD và ba dạng tuyến', d: 'Tuyến hỗn hợp DD → PD, chỉ giao DD → DD, chỉ gom PD → PD; tải thay đổi dọc tuyến.', l: '#ba-dang-tuyen' },
+      { id: 'w2c', t: 'Tự tính tay ví dụ 6 khách', d: 'Quãng đường 20 / 10 / 18 km; phạt 3.33 USD khi rời 8:00, bằng 0 khi rời 8:05; TOC\' = 354.86 USD. Đối chiếu với minh hoạ.', l: '#vi-du-6-khach' },
+      { id: 'w2d', t: 'Học ký hiệu, biến quyết định và hàm mục tiêu', d: 'TOC = TC + PC + MC + FC, NV; vì sao FC là hằng số.', l: '#ham-muc-tieu' },
+      { id: 'w2e', t: 'Giải thích được 20 ràng buộc (C1)–(C20)', d: 'Đặc biệt (C7) tải tại mọi điểm, (C8)–(C9) dạng tuyến, (C17) khử chu trình con, kỹ thuật big-M.', l: '#rang-buoc' },
+      { id: 'w2f', t: 'Hiểu mô hình thời gian và cách chọn giờ rời kho', d: 'Xe không chờ; B_v chọn tại các điểm gãy của hàm phạt.', l: '#mo-hinh-thoi-gian' },
+      { id: 'w2g', t: 'Viết Mục 1.1 và Mục 2.1 của báo cáo', d: 'Phát biểu bài toán, mô hình toán học kèm ví dụ minh hoạ.' },
+    ] },
+  { wk: 'Tuần 4 – 6', title: 'Tìm hiểu thuật toán di truyền và các kỹ thuật cải tiến', out: 'Tổng hợp đầy đủ cơ sở lý thuyết về các kỹ thuật được sử dụng',
+    tasks: [
+      { id: 'w4a', t: 'Phân biệt phương pháp chính xác, heuristic, metaheuristic', l: '#phuong-phap' },
+      { id: 'w4b', t: 'Tối ưu đa mục tiêu: quan hệ trội, tầng Pareto', d: 'Làm bài tập xếp tầng 10 điểm A–J trong minh hoạ.', l: '#pareto' },
+      { id: 'w4c', t: 'Khung GA: mã hoá hoán vị và giải mã', d: 'Tự giải mã [4, 5, 1, 2, 6, 3] của ví dụ 6 khách ra 3 tuyến.', l: '#ma-hoa' },
+      { id: 'w4d', t: 'Chọn lọc, lai ghép PMX, đột biến thích nghi', d: 'Tự làm PMX ví dụ của bài báo; tính mp ở thế hệ 75.', l: '#lai-ghep' },
+      { id: 'w4e', t: 'NSGA-II: sắp xếp không trội, khoảng cách đám đông, chọn lọc ưu tú', d: 'Tính CD của D và E (1.52 và 1.38).', l: '#nsga2' },
+      { id: 'w4f', t: 'Tìm kiếm cục bộ phá – sửa', l: '#tim-kiem-cuc-bo' },
+      { id: 'w4g', t: 'Phân cụm AP và độ đo không–thời gian', d: 'Theo dõi ví dụ AP 6 điểm; so Eq. (49) và độ đo STD-AP.', l: '#cai-tien' },
+      { id: 'w4h', t: 'Phân cụm hai tầng và khởi tạo quét góc cực', l: '#hai-tang' },
+      { id: 'w4i', t: 'Viết Chương 1 và Mục 2.2 của báo cáo', d: 'Mỗi thành phần GA có công thức, ví dụ tính tay và lưu đồ.' },
+    ] },
+  { wk: 'Tuần 7 – 8', title: 'Cài đặt thuật toán bằng Python', out: 'Thuật toán chạy được trên dữ liệu mẫu',
+    tasks: [
+      { id: 'w7a', t: 'Đọc dữ liệu và dựng mô hình', d: 'models.py: đọc CSV, nhận diện kho, bỏ khách động, ma trận khoảng cách, thời gian chạy 30 km/h.', l: '#du-lieu' },
+      { id: 'w7b', t: 'Đánh giá một tuyến', d: 'Tải tức thời, chọn B_v, phạt sớm/muộn, chi phí. Kiểm tra bằng ví dụ 6 khách.', l: '#tinh-chi-phi' },
+      { id: 'w7c', t: 'Bộ giải mã và GA một mục tiêu', d: 'base_solver.py: giải mã cắt theo sức chứa, chọn lọc giải đấu, PMX, đột biến hoán đổi.' },
+      { id: 'w7d', t: 'NSGA-II và tìm kiếm cục bộ', d: 'ap_ansga2_baseline.py: xếp tầng, CD, chọn lọc ưu tú, phá – sửa khi g_best đứng yên 15 thế hệ.' },
+      { id: 'w7e', t: 'Phân cụm AP và phiên bản đề xuất', d: 'std_ap_ansga2.py: độ đo STD-AP, phân cụm hai tầng, khởi tạo quét góc cực.' },
+      { id: 'w7f', t: 'Kiểm tra lời giải độc lập', d: 'solution_verifier.py: mỗi khách đúng một lần, không quá tải, đúng vai trò kho, tính lại chi phí.' },
+      { id: 'w7g', t: 'Chạy thử trên Bài toán 1', d: 'So sánh với Phòng thí nghiệm của trang này: TOC\' phải giảm qua các thế hệ.', l: '#phong-thi-nghiem' },
+    ] },
+  { wk: 'Tuần 9 – 11', title: 'Xây dựng hệ thống hỗ trợ lập lộ trình giao – nhận hàng', out: 'Hoàn thiện hệ thống đáp ứng được yêu cầu cơ bản',
+    tasks: [
+      { id: 'w9a', t: 'Phân tích yêu cầu và thiết kế kiến trúc', d: 'Nhập dữ liệu → tiền xử lý → phân cụm → GA → kiểm tra → hiển thị, xuất lộ trình.', l: '#he-thong' },
+      { id: 'w9b', t: 'Chọn công nghệ giao diện', d: 'Streamlit (nhanh, thuần Python) hoặc Flask/FastAPI + HTML; bản đồ Folium/Leaflet.' },
+      { id: 'w9c', t: 'Chức năng nhập và kiểm tra dữ liệu', d: 'Tải CSV, báo lỗi rõ ràng (thiếu cột, kho sai loại, nhu cầu vượt sức chứa).' },
+      { id: 'w9d', t: 'Chức năng chạy thuật toán', d: 'Chỉnh tham số, chạy ở luồng nền, hiển thị tiến độ theo thế hệ.' },
+      { id: 'w9e', t: 'Hiển thị kết quả', d: 'Bản đồ tuyến, biên Pareto để chọn phương án, bảng lộ trình từng xe (giờ đến, tải, phạt).' },
+      { id: 'w9f', t: 'Xuất lộ trình', d: 'Xuất Excel/CSV cho từng xe.' },
+      { id: 'w9g', t: 'Viết Mục 3.3 (hệ thống) của báo cáo', d: 'Kiến trúc, giao diện chính, hướng dẫn sử dụng.' },
+    ] },
+  { wk: 'Tuần 12 – 13', title: 'Thực nghiệm, đánh giá và hoàn thiện báo cáo', out: 'Hoàn thành báo cáo khoá luận tốt nghiệp',
+    tasks: [
+      { id: 'w12a', t: 'Chạy 8 thuật toán trên 30 bài toán', d: 'Cùng mô hình chi phí, seed 43; kiểm tra 240/240 lời giải hợp lệ.', l: '#thiet-lap' },
+      { id: 'w12b', t: 'Lập bảng và biểu đồ kết quả', d: 'TOC\', NV, quãng đường, phạt theo bài toán và theo quy mô.', l: '#ket-qua' },
+      { id: 'w12c', t: 'Kiểm định Wilcoxon và nhận xét', d: 'Nói đúng mức: p = 0.077 (2 tầng so với 1 tầng) chưa có ý nghĩa thống kê.', l: '#kiem-dinh' },
+      { id: 'w12d', t: 'Viết Chương 3, kết luận và hướng phát triển', d: 'Nêu thẳng hạn chế: MOACO tốt hơn, chạy một lần, chỉ dạng tĩnh.' },
+      { id: 'w12e', t: 'Rà soát hình thức báo cáo theo mẫu', d: 'Mục lục, danh mục hình/bảng, chú thích, tài liệu tham khảo.' },
+      { id: 'w12f', t: 'Chuẩn bị slide và câu hỏi bảo vệ', d: 'Ôn bằng trang Hỏi đáp và trắc nghiệm.', l: '#hoi-dap' },
+    ] },
+];

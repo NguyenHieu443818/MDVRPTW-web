@@ -76,7 +76,7 @@
         <a href="#hoc-theo-ngay"><em>16 buổi · ≈ 16 giờ</em><small class="mut">Bắt đầu ở đây</small><b>Học theo buổi</b><span>26 bài nhỏ xếp sẵn thành 16 buổi, mỗi buổi khoảng 1 giờ, bắt đầu từ khái niệm nền nên không cần biết trước; đánh dấu bài chưa chắc để ôn lại.</span></a>
         <a href="#chuong-1"><em>≈ 45 phút</em><small class="mut">Chương 1</small><b>Kiến thức cơ sở</b><span>Khái niệm nền cho người mới, tự lập tuyến cho đội xe, so sánh ba nhóm phương pháp, biên Pareto, công cụ.</span></a>
         <a href="#chuong-2-bai-toan"><em>≈ 80 phút</em><small class="mut">Chương 2 · Mục 2.1</small><b>Mô tả bài toán</b><span>Hai loại kho, ba dạng tuyến, ví dụ 6 khách tính tay; mô hình toán: hai mục tiêu, 20 ràng buộc, trò chơi tìm lỗi.</span></a>
-        <a href="#chuong-2-ga"><em>≈ 2 giờ</em><small class="mut">Chương 2 · Mục 2.2</small><b>Thuật toán di truyền</b><span>Từ bài toán đồ chơi đến bài toán thật: mã hoá, chọn lọc, lai ghép, đột biến, một thế hệ hoàn chỉnh, NSGA-II, AP, quét góc cực.</span></a>
+        <a href="#chuong-2-ga"><em>≈ 2 giờ</em><small class="mut">Chương 2 · Mục 2.2</small><b>Thuật toán di truyền</b><span>Học từ con số không trên ví dụ 6 khách: quần thể, chọn lọc, lai ghép, đột biến là gì; xem GA chạy từng bước; rồi NSGA-II, AP, quét góc cực.</span></a>
         <a href="#chuong-3"><em>≈ 40 phút</em><small class="mut">Chương 3</small><b>Ứng dụng: dữ liệu, thực nghiệm, hệ thống</b><span>30 bài toán, kết quả 8 thuật toán, kiểm định Wilcoxon từng bước, chạy thử hệ thống 6 khối.</span></a>
         <a href="#ke-hoach"><em>13 tuần</em><small class="mut">Việc cần làm</small><b>Kế hoạch thực hiện</b><span>Từng tuần làm gì, đọc gì, code gì, viết mục nào; đánh dấu tiến độ.</span></a>
       </div>
@@ -378,43 +378,48 @@
     <div class="band" style="padding-bottom:0">
       <div class="kicker">Chương 2 · Mục 2.2</div>
       <h1>2.2. Thuật toán di truyền và các kỹ thuật cải tiến cho bài toán</h1>
-      <p class="lead">Học thuật toán di truyền theo ba bậc. Bậc 1: xem GA chạy trên một bài toán đồ chơi để nắm ý tưởng. Bậc 2: gặp từng thành phần trên bài toán giao hàng thật. Bậc 3: ghép lại thành một thế hệ hoàn chỉnh. Sau đó là NSGA-II cho hai mục tiêu và ba kỹ thuật cải tiến của đề tài: phân cụm AP, phân cụm hai tầng, khởi tạo quét góc cực.</p>
+      <p class="lead">Học thuật toán di truyền từ con số không, ngay trên ví dụ 6 khách của Mục 2.1, không cần biết lập trình. Trước hết là chín khái niệm cơ bản nói bằng ngôn ngữ của người điều phối xe; sau đó tự bấm cho thuật toán chạy từng bước; rồi mới đi vào chi tiết từng thành phần, NSGA-II cho hai mục tiêu và ba kỹ thuật cải tiến của đề tài: phân cụm AP, phân cụm hai tầng, khởi tạo quét góc cực.</p>
     </div>
     <div class="sub scroll">
-      <a href="#y-tuong">Ý tưởng</a><a href="#do-choi">GA đồ chơi</a><a href="#thuat-ngu">Thuật ngữ</a><a href="#so-do-ga">Sơ đồ</a><a href="#ma-hoa">Mã hoá, giải mã</a><a href="#thich-nghi">Thích nghi, chọn lọc</a><a href="#lai-ghep">Lai ghép</a><a href="#dot-bien">Đột biến</a><a href="#thay-the">Thay thế</a><a href="#mot-the-he">Một thế hệ</a><a href="#nsga2">NSGA-II</a><a href="#tim-kiem-cuc-bo">Tìm kiếm cục bộ</a><a href="#cai-tien">Cải tiến: AP</a><a href="#hai-tang">Hai tầng</a><a href="#goc-cuc">Góc cực</a><a href="#ma-gia">Mã giả</a>
+      <a href="#y-tuong">Ý tưởng</a><a href="#khai-niem">Khái niệm cơ bản</a><a href="#ga-tung-buoc">GA từng bước</a><a href="#so-do-ga">Sơ đồ</a><a href="#ma-hoa">Mã hoá, giải mã</a><a href="#thich-nghi">Thích nghi, chọn lọc</a><a href="#lai-ghep">Lai ghép</a><a href="#dot-bien">Đột biến</a><a href="#thay-the">Thay thế</a><a href="#nsga2">NSGA-II</a><a href="#tim-kiem-cuc-bo">Tìm kiếm cục bộ</a><a href="#cai-tien">Cải tiến: AP</a><a href="#hai-tang">Hai tầng</a><a href="#goc-cuc">Góc cực</a><a href="#ma-gia">Mã giả</a>
     </div>
 
     <h2 id="y-tuong">Ý tưởng: bắt chước tiến hoá tự nhiên</h2>
-    <p>Trong tự nhiên, cá thể thích nghi tốt sống sót và sinh sản nhiều hơn; con thừa hưởng gen của cha mẹ (lai ghép), đôi khi có thay đổi ngẫu nhiên (đột biến). <strong>Thuật toán di truyền</strong> (Genetic Algorithm, GA), do John Holland đề xuất những năm 1970, áp dụng đúng ý tưởng này: mỗi lời giải là một cá thể; lời giải càng tốt càng dễ được chọn làm cha mẹ; ghép hai lời giải tốt để tạo con; thỉnh thoảng thay đổi ngẫu nhiên; lặp qua nhiều thế hệ.</p>
-    <div class="easy"><b>Hiểu nhanh</b><dl><dt>Hình dung</dt><dd>Một nhà chăn nuôi muốn giống bò cho nhiều sữa. Mỗi năm chọn những con tốt nhất cho phối giống, bê con mang một nửa đặc điểm của bố và một nửa của mẹ, thỉnh thoảng có đặc điểm mới lạ. Sau nhiều đời, cả đàn tốt dần lên.</dd><dt>Để làm gì</dt><dd>Tìm lời giải tốt cho bài toán quá lớn để thử hết, mà chỉ cần biết <em>chấm điểm</em> một lời giải.</dd><dt>Nếu thiếu</dt><dd>Thử ngẫu nhiên từng lời giải thì như mò kim đáy biển; sửa một lời giải duy nhất thì dễ kẹt ở chỗ "tạm được".</dd></dl></div>
+    <p>Quay lại ví dụ 6 khách của Mục 2.1. Có 720 cách sắp thứ tự ghé 6 khách; với 25 khách số cách đã nhiều hơn số hạt cát trên Trái Đất, máy nhanh đến đâu cũng không thử hết được. <strong>Thuật toán di truyền</strong> (Genetic Algorithm, viết tắt GA, do John Holland đề xuất những năm 1970) không thử hết mà làm giống một nhà chọn giống: bắt đầu từ vài phương án lộ trình, giữ những phương án rẻ, "phối" chúng với nhau để ra phương án mới, thỉnh thoảng thay đổi ngẫu nhiên một chút, rồi lặp lại nhiều vòng. Qua mỗi vòng, các phương án tốt dần lên.</p>
+    <div class="easy"><b>Hiểu nhanh</b><dl><dt>Hình dung</dt><dd>Một nhà chăn nuôi muốn giống bò cho nhiều sữa. Mỗi năm chọn những con tốt nhất cho phối giống, bê con mang một nửa đặc điểm của bố và một nửa của mẹ, thỉnh thoảng có đặc điểm mới lạ. Sau nhiều đời, cả đàn tốt dần lên. GA làm y như vậy, chỉ khác "con bò" là một phương án lộ trình, còn "nhiều sữa" là "chi phí thấp".</dd><dt>Để làm gì</dt><dd>Tìm phương án tốt cho bài toán quá lớn để thử hết. GA chỉ cần biết <em>chấm điểm</em> một phương án (tính chi phí), không cần công thức nào khác.</dd><dt>Nếu thiếu</dt><dd>Thử ngẫu nhiên từng phương án thì như mò kim đáy biển; chỉ sửa đi sửa lại một phương án thì dễ kẹt ở chỗ "tạm được".</dd></dl></div>
 
-    <h2 id="do-choi">Bậc 1: xem GA chạy trên bài toán đồ chơi</h2>
-    <p>Trước khi đụng tới xe và kho, hãy xem GA giải một bài toán thật đơn giản: <strong>tìm chỗ thấp nhất trên một đường cong gập ghềnh</strong>. Mỗi cá thể là một chuỗi 8 bit 0/1, đổi ra số được một vị trí $x$ từ 0 đến 255. Bấm "Bước tiếp" nhiều lần để đi qua đủ năm bước của một thế hệ, rồi bấm "Tự chạy" để xem cả quần thể dồn dần về đáy sâu nhất.</p>
-    <div class="demo" data-demo="gadochoi"></div>
-    <div class="note key"><p><strong>Tự thử ba thí nghiệm:</strong></p><ol>
-      <li>Kéo mp về 0 rồi bấm "Quần thể mới", "Tự chạy": quần thể kẹt ở bên trái, không bao giờ tới đáy sâu nhất. Lý do: mọi cá thể ban đầu có bit đầu tiên bằng 0, lai ghép chỉ tráo bit giữa cha mẹ nên không thể sinh ra bit 1 ở vị trí đó. Chỉ <strong>đột biến</strong> mới tạo ra được điều cha mẹ không có. Kẹt như vậy gọi là <strong>hội tụ sớm</strong>.</li>
-      <li>Kéo mp lên 0.3: quần thể nhảy lung tung, khó đứng yên ở đáy. Đột biến quá nhiều thì GA thành tìm kiếm ngẫu nhiên.</li>
-      <li>Bỏ chọn "Giữ ưu tú": đường "tốt nhất" có lúc đi lên, tức là lời giải tốt đã bị đánh mất.</li></ol></div>
-
-    <h2 id="thuat-ngu">Bậc 2: các thành phần trên bài toán giao hàng</h2>
-    <p>Bài toán đồ chơi dùng chuỗi bit; bài toán giao hàng dùng <strong>thứ tự khách</strong>. Mọi thuật ngữ vẫn giữ nguyên ý nghĩa. Bấm từng thuật ngữ để thấy nó nằm ở đâu trên ví dụ 6 khách của Mục 2.1.</p>
-    <div class="demo" data-demo="giaiphau"></div>
+    <h2 id="khai-niem">Chín khái niệm cơ bản, hiểu qua bài toán giao hàng</h2>
+    <p>GA mượn nhiều từ của sinh học (cá thể, quần thể, gen, lai ghép, đột biến…). Đừng để các từ này làm bạn sợ: mỗi từ chỉ là tên gọi của một việc rất đời thường với người điều phối xe. Bấm "Khái niệm tiếp" để đi lần lượt chín khái niệm; mỗi khái niệm có lời giải thích, tên gọi trong GA và hình minh hoạ trên ví dụ 6 khách.</p>
+    <div class="demo" data-demo="khainiem"></div>
+    <p>Bảng tra nhanh để quay lại khi gặp từ lạ ở các phần sau:</p>
     <div class="tbl"><table class="stack">
-      <thead><tr><th>Thuật ngữ</th><th>Tiếng Anh</th><th>Trong bài toán định tuyến</th></tr></thead>
+      <thead><tr><th>Từ trong GA</th><th>Nói đơn giản</th><th>Trong ví dụ 6 khách</th></tr></thead>
       <tbody>
-        <tr><td>Gen</td><td>gene</td><td>một khách hàng</td></tr>
-        <tr><td>Nhiễm sắc thể</td><td>chromosome</td><td>một hoán vị các khách, ví dụ $[4, 5, 1, 2, 6, 3]$</td></tr>
-        <tr><td>Cá thể</td><td>individual</td><td>một bộ tuyến cho cả đội xe</td></tr>
-        <tr><td>Quần thể</td><td>population</td><td>$N_{IND}$ bộ tuyến khác nhau</td></tr>
-        <tr><td>Thế hệ</td><td>generation</td><td>một lần chọn lọc – lai ghép – đột biến – thay thế</td></tr>
-        <tr><td>Giải mã</td><td>decoding</td><td>cắt hoán vị thành các tuyến</td></tr>
-        <tr><td>Độ thích nghi</td><td>fitness</td><td>tính từ TOC và NV</td></tr>
+        <tr><td>Cá thể (lời giải)</td><td>một phương án lộ trình đầy đủ cho cả đội xe</td><td>Xe 1: D → K1 → K2 → D; Xe 2: D → K3 → K4 → K5 → P; Xe 3: P → K6 → P</td></tr>
+        <tr><td>Nhiễm sắc thể</td><td>phương án được ghi gọn thành danh sách thứ tự ghé khách</td><td>K1 K2 K3 K4 K5 K6</td></tr>
+        <tr><td>Gen</td><td>một ô trong danh sách, tức là một khách</td><td>K3</td></tr>
+        <tr><td>Mã hoá, giải mã</td><td>ghi phương án thành danh sách; đọc danh sách ra các tuyến xe</td><td>đọc từ trái sang phải, xe quá tải thì gọi xe mới</td></tr>
+        <tr><td>Quần thể</td><td>nhóm nhiều phương án được xét cùng lúc</td><td>6 phương án (đề tài: 100)</td></tr>
+        <tr><td>Độ thích nghi</td><td>điểm của phương án: chi phí càng thấp càng tốt</td><td>245.9 USD là tốt nhất</td></tr>
+        <tr><td>Chọn lọc</td><td>chọn phương án tốt làm bố mẹ, bỏ dần phương án xấu</td><td>bốc 2 phương án, phương án rẻ hơn thắng</td></tr>
+        <tr><td>Lai ghép</td><td>ghép hai phương án bố mẹ thành phương án con</td><td>giữ đoạn K3 K4 K5 của bố, phần còn lại theo thứ tự của mẹ</td></tr>
+        <tr><td>Đột biến</td><td>đổi ngẫu nhiên một chút trong phương án con</td><td>đổi chỗ K5 và K4</td></tr>
+        <tr><td>Thay thế, giữ ưu tú</td><td>giữ lại các phương án rẻ nhất, bỏ phần còn lại</td><td>12 phương án cũ và mới, giữ 6</td></tr>
+        <tr><td>Thế hệ</td><td>một vòng: chấm điểm, chọn lọc, lai ghép, đột biến, giữ lại</td><td>đề tài chạy 150 vòng</td></tr>
       </tbody>
     </table></div>
 
+    <h2 id="ga-tung-buoc">Xem GA chạy từng bước trên ví dụ 6 khách</h2>
+    <p>Giờ đến lượt bạn cho thuật toán chạy. Mỗi thẻ là một phương án lộ trình: bản đồ các xe, danh sách thứ tự ghé khách, chi phí. Bấm "Bước tiếp" để đi qua sáu bước của một thế hệ và đọc khung giải thích ở mỗi bước. Sau đó bấm "Chạy 20 thế hệ" và so chi phí rẻ nhất với đáp án đúng (tìm bằng cách thử hết 720 cách, việc chỉ làm được vì ví dụ rất nhỏ).</p>
+    <div class="demo" data-demo="gagiaohang"></div>
+    <div class="note key"><p><strong>Tự thử hai thí nghiệm:</strong></p><ol>
+      <li>Bấm "Làm lại từ đầu" vài lần, mỗi lần "Chạy 20 thế hệ". Khoảng 4 trong 5 lần, đường vàng (rẻ nhất) đi xuống tới đường đỏ (đáp án đúng); các lần còn lại dừng ở một phương án gần tốt, chỉ đắt hơn vài phần trăm. GA tìm được phương án tốt nhưng không hứa chắc chắn là tốt nhất. Đường vàng không bao giờ đi lên, vì bước "Giữ lại" không bao giờ bỏ phương án tốt nhất.</li>
+      <li>Kéo tỉ lệ đột biến về 0% rồi lặp lại: chưa tới một nửa số lần tới được đáp án. Các lần còn lại, quần thể đứng yên ở một phương án chưa tốt, vì các phương án giống nhau dần và lai ghép không tạo ra được gì mới. Hiện tượng này gọi là <strong>hội tụ sớm</strong>; đột biến chính là cách thoát ra.</li></ol></div>
+    <p>Thuật toán của đề tài làm đúng vòng lặp này, chỉ khác ba điểm: quy mô lớn hơn (100 phương án, 150 thế hệ, hàng trăm khách); lai ghép bằng cách PMX thay cho cách ghép đơn giản ở trên; và chấm điểm theo hai mục tiêu cùng lúc (chi phí và số xe) bằng NSGA-II. Các phần dưới đây đi vào chi tiết từng thành phần.</p>
+
     <h2 id="so-do-ga">Sơ đồ tổng quát</h2>
     <p>Mọi GA đều lặp cùng một vòng. Bấm vào một bước để tới phần giải thích của bước đó.</p>
-    <div class="flow"><a href="#khoi-tao">Khởi tạo quần thể P</a><i>→</i><a href="#ma-hoa">Giải mã, đánh giá</a><i>→</i><a href="#thich-nghi">Chọn lọc cha mẹ</a><i>→</i><a href="#lai-ghep">Lai ghép (cp)</a><i>→</i><a href="#dot-bien">Đột biến (mp)</a><i>→</i><a href="#ma-hoa">Giải mã, đánh giá con</a><i>→</i><a href="#thay-the">Thay thế, giữ ưu tú</a><i>→</i><a href="#mot-the-he">Đủ thế hệ? → trả về tập Pareto</a></div>
+    <div class="flow"><a href="#khoi-tao">Khởi tạo quần thể P</a><i>→</i><a href="#ma-hoa">Giải mã, đánh giá</a><i>→</i><a href="#thich-nghi">Chọn lọc cha mẹ</a><i>→</i><a href="#lai-ghep">Lai ghép (cp)</a><i>→</i><a href="#dot-bien">Đột biến (mp)</a><i>→</i><a href="#ma-hoa">Giải mã, đánh giá con</a><i>→</i><a href="#thay-the">Thay thế, giữ ưu tú</a><i>→</i><a href="#ga-tung-buoc">Đủ thế hệ? → trả về tập Pareto</a></div>
 <pre><code>Đầu vào: N, cp, mp, M_gen
 1  Khởi tạo quần thể P gồm N cá thể; đánh giá
 2  for gen = 1..M_gen
@@ -441,7 +446,7 @@
 
     <h2 id="thich-nghi">Hàm thích nghi và chọn lọc</h2>
     <div class="easy"><b>Hiểu nhanh</b><dl><dt>Hình dung</dt><dd>Chọn lọc giống tuyển cầu thủ: người giỏi được gọi nhiều hơn, nhưng thỉnh thoảng người kém hơn vẫn được thử để đội không chỉ toàn một kiểu.</dd><dt>Để làm gì</dt><dd>Dồn cơ hội sinh con cho lời giải tốt, để đặc điểm tốt lan ra cả quần thể.</dd><dt>Nếu thiếu</dt><dd>Chọn ngẫu nhiên thì GA không tiến bộ; chỉ chọn đúng người giỏi nhất thì cả quần thể nhanh chóng giống hệt nhau và kẹt.</dd></dl></div>
-    <p>Bài báo gộp hai mục tiêu thành một độ thích nghi (Eq. 54), chuẩn hoá theo giá trị lớn nhất trong quần thể để TOC (hàng nghìn USD) không lấn át NV (vài xe):</p>
+    <p>Ở phần GA từng bước, để dễ hiểu ta chỉ so tổng chi phí. Đề tài có hai mục tiêu (chi phí TOC và số xe NV) nên bài báo gộp hai mục tiêu thành một độ thích nghi (Eq. 54), chuẩn hoá theo giá trị lớn nhất trong quần thể để TOC (hàng nghìn USD) không lấn át NV (vài xe):</p>
     $$fit = \frac{1}{\dfrac{TOC}{TOC_{\max}} + \dfrac{NV}{NV_{\max}}} \qquad (\mathrm{G1})$$
     <p><strong>Chọn lọc</strong> quyết định ai được làm cha mẹ: cá thể tốt được chọn nhiều hơn, cá thể kém vẫn có cơ hội để giữ đa dạng.</p>
     <ul>
@@ -453,7 +458,7 @@
 
     <h2 id="lai-ghep">Lai ghép PMX</h2>
     <div class="easy"><b>Hiểu nhanh</b><dl><dt>Hình dung</dt><dd>Ghép hai lịch trình tốt: lấy một đoạn tuyến hay của lịch thứ nhất, phần còn lại theo thứ tự của lịch thứ hai.</dd><dt>Để làm gì</dt><dd>Tạo lời giải mới thừa hưởng điểm mạnh của cả cha và mẹ. Đây là bước tạo ra phần lớn tiến bộ của GA.</dd><dt>Nếu thiếu</dt><dd>Không lai ghép thì các lời giải tốt không bao giờ được kết hợp với nhau; GA chỉ còn đột biến, tiến rất chậm.</dd></dl></div>
-    <p>Ở bài toán đồ chơi, cắt chuỗi bit ở một điểm rồi ghép là xong. Với thứ tự khách thì cách đó <strong>hỏng</strong>. Thử ngay:</p>
+    <p>Cách ghép dễ nghĩ ra nhất là cắt hai danh sách ở cùng một chỗ, lấy phần đầu của bên này nối với phần đuôi của bên kia. Với danh sách khách thì cách đó <strong>hỏng</strong>: con có thể ghé một khách hai lần và bỏ sót khách khác. Thử ngay:</p>
     <div class="demo" data-demo="motdiem"></div>
     <p>Vì vậy bài báo dùng <strong>PMX</strong> (Partially Mapped Crossover, Fig. 4): vẫn cắt ghép, nhưng có thêm một <em>bảng ánh xạ</em> để sửa các gen bị trùng.</p>
     <ol class="steps">
@@ -468,13 +473,13 @@
     <p>PMX giữ <strong>vị trí tuyệt đối</strong> của nhiều gen từ Cha 1 và một <strong>đoạn liền</strong> từ Cha 2. Với bài toán định tuyến, đoạn liền là một chuỗi khách đi liên tiếp, nên con thừa hưởng được một phần tuyến tốt. (Lai ghép thứ tự OX thì giữ <em>thứ tự tương đối</em>.) Bài báo dùng $cp = 0.9$.</p>
 
     <h2 id="dot-bien">Đột biến</h2>
-    <div class="easy"><b>Hiểu nhanh</b><dl><dt>Hình dung</dt><dd>Thỉnh thoảng đổi chỗ hai khách trong lịch một cách ngẫu nhiên, như người điều phối "thử xem sao".</dd><dt>Để làm gì</dt><dd>Đưa vào đặc điểm mới mà cha mẹ không có, giúp quần thể thoát khỏi chỗ kẹt. Bạn đã thấy điều này ở thí nghiệm mp = 0 của bài toán đồ chơi.</dd><dt>Nếu thiếu</dt><dd>Không đột biến thì sau vài chục thế hệ mọi cá thể giống nhau, lai ghép không tạo ra gì mới: hội tụ sớm.</dd></dl></div>
+    <div class="easy"><b>Hiểu nhanh</b><dl><dt>Hình dung</dt><dd>Thỉnh thoảng đổi chỗ hai khách trong lịch một cách ngẫu nhiên, như người điều phối "thử xem sao".</dd><dt>Để làm gì</dt><dd>Đưa vào đặc điểm mới mà cha mẹ không có, giúp quần thể thoát khỏi chỗ kẹt. Bạn đã thấy điều này ở thí nghiệm tắt đột biến trong phần <a href="#ga-tung-buoc">GA từng bước</a>.</dd><dt>Nếu thiếu</dt><dd>Không đột biến thì sau vài chục thế hệ mọi cá thể giống nhau, lai ghép không tạo ra gì mới: hội tụ sớm.</dd></dl></div>
     <p>Đột biến thay đổi ngẫu nhiên một chút trên nhiễm sắc thể con với xác suất nhỏ $mp$, giúp quần thể không bị kẹt khi mọi cá thể đã giống nhau. Bài báo dùng <strong>hoán đổi</strong> và cho xác suất <strong>giảm dần</strong> theo thế hệ (Eq. 55), đây chính là chữ "A" (Adaptive) trong tên ANSGA-II:</p>
     $$mp = mp_0\left(1 - \frac{gen}{M_{gen}}\right),\qquad mp_0 = 0.05 \qquad (\mathrm{G4})$$
     <div class="demo" data-demo="dotbien"></div>
 
     <h2 id="thay-the">Thay thế thế hệ, tính ưu tú, tham số</h2>
-    <div class="easy"><b>Hiểu nhanh</b><dl><dt>Hình dung</dt><dd>Cuối mỗi năm chỉ giữ lại số bò bằng sức chứa chuồng, ưu tiên con tốt nhất, dù là bố mẹ hay bê con.</dd><dt>Để làm gì</dt><dd>Giữ kích thước quần thể cố định và không bao giờ đánh mất lời giải tốt nhất đã tìm được.</dd><dt>Nếu thiếu</dt><dd>Con thay hết cha thì lời giải tốt có thể biến mất: như thí nghiệm tắt "Giữ ưu tú" ở bài toán đồ chơi.</dd></dl></div>
+    <div class="easy"><b>Hiểu nhanh</b><dl><dt>Hình dung</dt><dd>Cuối mỗi năm chỉ giữ lại số bò bằng sức chứa chuồng, ưu tiên con tốt nhất, dù là bố mẹ hay bê con.</dd><dt>Để làm gì</dt><dd>Giữ kích thước quần thể cố định và không bao giờ đánh mất lời giải tốt nhất đã tìm được.</dd><dt>Nếu thiếu</dt><dd>Con thay hết cha mẹ thì phương án tốt nhất có thể bị mất, kể cả khi các con đều kém hơn nó.</dd></dl></div>
     <p><strong>Thay toàn bộ</strong> (con thay hết cha) có thể đánh mất lời giải tốt nhất. <strong>Giữ ưu tú</strong> (elitism): gộp cha và con rồi chọn $N$ cá thể tốt nhất, nên lời giải tốt không bao giờ bị mất. NSGA-II dùng cách này. Điều kiện dừng: đủ $M_{gen}$ thế hệ, hết thời gian, hoặc không cải thiện sau nhiều thế hệ.</p>
     <div class="tbl"><table class="stack">
       <thead><tr><th>Tham số</th><th>Lớn quá thì</th><th>Nhỏ quá thì</th><th>Bài báo dùng</th></tr></thead>
@@ -486,11 +491,6 @@
       </tbody>
     </table></div>
     <p><strong>Khám phá và khai thác.</strong> Lai ghép và chọn lọc thiên về khai thác (tinh chỉnh quanh lời giải tốt); đột biến và quần thể đa dạng thiên về khám phá (tìm vùng mới). Khám phá quá ít thì <strong>hội tụ sớm</strong>: cả quần thể kẹt ở một lời giải chưa tốt.</p>
-
-    <h2 id="mot-the-he">Bậc 3: ghép lại thành một thế hệ hoàn chỉnh</h2>
-    <p>Giờ ghép mọi thành phần trên ví dụ 6 khách: 6 cá thể đi qua đánh giá, chọn lọc, lai ghép PMX, đột biến, đánh giá con và thay thế. Bấm "Bước tiếp" để đi từng bước, bấm một dòng để xem tuyến của cá thể đó trên bản đồ. Chạy thêm vài thế hệ và so TOC' tốt nhất với lời giải tốt nhất có thể (tìm bằng cách thử hết 720 thứ tự).</p>
-    <div class="demo" data-demo="vongdoi"></div>
-    <p>Đây đúng là vòng lặp của thuật toán trong đề tài, chỉ khác quy mô: 100 cá thể, 150 thế hệ, hàng trăm khách. Bước thay thế ở trên đã dùng cách chọn của NSGA-II; phần tiếp theo giải thích cách đó.</p>
 
     <h2 id="nsga2">NSGA-II: thuật toán di truyền đa mục tiêu</h2>
     <div class="easy"><b>Hiểu nhanh</b><dl><dt>Hình dung</dt><dd>Xếp hạng học sinh theo cả Toán và Văn. "Tầng 1" là những bạn không ai hơn hẳn mình ở cả hai môn. Bỏ tầng 1 ra, những bạn còn lại không ai hơn hẳn là "tầng 2", cứ thế. Trong cùng tầng, ưu tiên bạn có điểm "khác người" để lớp đa dạng.</dd><dt>Để làm gì</dt><dd>Chọn ai được sống sót khi có hai mục tiêu, mà không phải gộp chúng thành một con số.</dd><dt>Nếu thiếu</dt><dd>Chỉ dùng một độ thích nghi gộp thì quần thể dồn về một kiểu lời giải, biên Pareto cuối cùng chỉ còn vài điểm.</dd></dl></div>

@@ -1,4 +1,4 @@
-/* Minh hoạ cho người mới: GA đồ chơi, giải phẫu GA, một thế hệ trên ví dụ 6 khách, lai ghép một điểm,
+/* Minh hoạ cho người mới: chín khái niệm GA và GA từng bước trên ví dụ 6 khách, lai ghép một điểm,
    tự lập tuyến, ba nhóm phương pháp, tìm lỗi ràng buộc, kiểm định Wilcoxon từng bước, mô phỏng hệ thống. */
 (function () {
   'use strict';
@@ -17,189 +17,283 @@
   const geneSm = (k, cls) => { const c = E.nodes[idOf('K' + k)]; return `<span class="gene sm ${c.q ? 'd' : 'p'} ${cls || ''}">${k}</span>`; };
 
   /* =====================================================================
-     1. GA trên bài toán đồ chơi: tìm chỗ thấp nhất của một đường gập ghềnh
+     1. Thẻ phương án lộ trình: bản đồ nhỏ + danh sách thứ tự ghé khách + chi phí
+        (dùng chung cho "Chín khái niệm cơ bản" và "GA chạy từng bước")
      ===================================================================== */
-  DEMOS.gadochoi = el => {
-    const g = (u, m, s) => Math.exp(-(((u - m) / s) ** 2));
-    const F = Array.from({ length: 256 }, (_, x) => { const u = x / 255 * 10; return 5 - 1.3 * g(u, 2.3, 0.8) - 1.0 * g(u, 5.1, 0.45) - 2.6 * g(u, 7.6, 0.9) + 0.18 * Math.sin(3.1 * u); });
-    const FMIN = Math.min(...F), GX = F.indexOf(FMIN);
-    const N = 8, NB = 8, PH = ['1. Quần thể', '2. Chọn lọc', '3. Lai ghép', '4. Đột biến', '5. Thay thế'];
-    const toBits = x => Array.from({ length: NB }, (_, i) => (x >> (NB - 1 - i)) & 1);
-    const toX = b => b.reduce((s, v) => s * 2 + v, 0);
-    const best = p => Math.min(...p.map(s => s.f)), avg = p => p.reduce((s, x) => s + x.f, 0) / p.length;
-    let rnd, pop, gen, ph, pairs, kids, merged, hist, timer = null, seed = 3, cnt;
-    const mk = (bits, extra) => Object.assign({ bits, x: toX(bits), f: F[toX(bits)] }, extra || {});
-    const reset = () => {
-      stop();
-      rnd = V.rng(seed); gen = 0; ph = 0; pairs = kids = merged = null; cnt = 0;
-      pop = Array.from({ length: N }, () => mk(toBits(rnd.int(110)), { n: nameOf(cnt++) })).sort((a, b) => a.f - b.f);
-      hist = [[0, best(pop), avg(pop)]];
-    };
-    el.innerHTML = head('Thuật toán di truyền trên một bài toán đồ chơi', 'Tìm chỗ thấp nhất trên đường cong · 8 cá thể · mỗi cá thể là 8 bit') +
-      `<div id="gd-ph"></div>
-       <div class="ctl"><button class="pri" id="gd-next">Bước tiếp</button><button id="gd-gen">Chạy 1 thế hệ</button><button id="gd-auto">Tự chạy</button><button id="gd-reset">Quần thể mới</button></div>
-       <div class="ctl"><div class="field" style="flex:0 1 260px"><label for="gd-mp">Xác suất đột biến mỗi bit mp = <b id="gd-mpv"></b></label><input type="range" id="gd-mp" min="0" max="0.3" step="0.01" value="0.05"></div>
-       <label><input type="checkbox" id="gd-el" checked> Giữ ưu tú (gộp cha mẹ và con, giữ 8 cá thể tốt nhất)</label></div>
-       <p class="out say" id="gd-msg" aria-live="polite"></p>
-       <div class="grid2"><div><svg class="viz" id="gd-svg" role="img" aria-label="Đường cong và vị trí các cá thể"></svg>
-         <div class="legend"><span><i style="background:#4fc1c6;border-radius:50%"></i>cá thể hiện tại</span><span><i style="border:2px solid #f7e463;border-radius:50%;background:none"></i>con mới sinh</span><span><i style="background:#e8452c"></i>đáy sâu nhất (đáp án mà GA không biết trước)</span></div>
-         <h4>Qua các thế hệ</h4><svg class="viz" id="gd-hist" role="img" aria-label="Độ cao tốt nhất và trung bình qua các thế hệ"></svg>
-         <div class="legend"><span><i style="background:#f7e463"></i>cá thể tốt nhất</span><span><i style="background:#4fc1c6"></i>trung bình quần thể</span><span><i style="background:#e8452c"></i>đáy sâu nhất</span></div></div>
-       <div class="tbl"><table class="ind" id="gd-tab"></table></div></div>`;
-    const svg = $(el, '#gd-svg');
-    const bitsHTML = (s, opt) => `<span class="bits">${s.bits.map((b, i) => `<i class="${s.org ? s.org[i] : ''}${s.flips && s.flips.includes(i) && opt.flip ? ' flip' : ''}${s.cut === i ? ' cut' : ''}">${b}</i>`).join('')}</span>`;
-    const tour = () => {
-      const [i, j] = rnd.sample2(N), w = pop[i].f <= pop[j].f ? i : j;
-      return { w, l: w === i ? j : i };
-    };
-    const step = () => {
-      const mp = +$(el, '#gd-mp').value;
-      if (ph === 0) { pairs = Array.from({ length: N / 2 }, () => [tour(), tour()]); ph = 1; }
-      else if (ph === 1) {
-        kids = [];
-        for (const [a, b] of pairs) {
-          const A = pop[a.w], B = pop[b.w];
-          if (rnd() < 0.9) {
-            const c = 1 + rnd.int(NB - 1);
-            kids.push(mk(A.bits.slice(0, c).concat(B.bits.slice(c)), { org: Array(NB).fill('a').fill('b', c), cut: c, from: [A.n, B.n] }));
-            kids.push(mk(B.bits.slice(0, c).concat(A.bits.slice(c)), { org: Array(NB).fill('b').fill('a', c), cut: c, from: [B.n, A.n] }));
-          } else {
-            kids.push(mk(A.bits.slice(), { org: Array(NB).fill('a'), from: [A.n], copy: true }));
-            kids.push(mk(B.bits.slice(), { org: Array(NB).fill('b'), from: [B.n], copy: true }));
-          }
-        }
-        kids.forEach(k => { k.n = nameOf(cnt++); });
-        ph = 2;
-      } else if (ph === 2) {
-        kids = kids.map(k => {
-          const flips = [], bits = k.bits.slice();
-          for (let i = 0; i < NB; i++) if (rnd() < mp) { bits[i] ^= 1; flips.push(i); }
-          return Object.assign(mk(bits), { n: k.n, org: k.org, cut: k.cut, from: k.from, copy: k.copy, flips, before: k.x });
-        });
-        ph = 3;
-      } else if (ph === 3) {
-        merged = $(el, '#gd-el').checked ? pop.concat(kids) : kids.slice();
-        // giữ N cá thể tốt nhất, ưu tiên các vị trí khác nhau để quần thể không thành 8 bản sao
-        const srt = merged.slice().sort((a, b) => a.f - b.f), uniq = [], dup = [];
-        srt.forEach(x => (uniq.some(y => y.x === x.x) ? dup : uniq).push(x));
-        const keep = uniq.concat(dup).slice(0, N);
-        merged.forEach(s => { s.keep = keep.includes(s); });
-        if (!$(el, '#gd-el').checked) pop.forEach(s => { s.keep = false; });
-        ph = 4;
-      } else {
-        pop = (merged || kids).filter(s => s.keep).sort((a, b) => a.f - b.f).map(s => ({ n: s.n, bits: s.bits, x: s.x, f: s.f }));
-        gen++; ph = 0; pairs = kids = merged = null;
-        hist.push([gen, best(pop), avg(pop)]);
+  const VCOL = ['#ff9f5a', '#8b9bff', '#d59cff', '#ff7aa8'];
+  const ev6 = c => Object.assign(V.evaluate(E, K(c)), { c: c.slice() });
+  const sigOf = s => s.routes.map(r => r.o + ':' + r.ids.join(',') + ':' + r.d).sort().join('|');
+  const usd = v => fmt(v, 1) + ' USD';
+  let mmId = 0;
+  // Bản đồ nhỏ vẽ bằng chuỗi SVG có viewBox cố định: tự co giãn theo khung, không cần đo lại khi đổi cỡ màn hình
+  const miniMap = (routes, opt) => {
+    opt = opt || {};
+    const S = 9, X = x => +((x + 1.9) * S).toFixed(1), Y = y => +((9.9 - y) * S).toFixed(1), W = 18.8 * S, H = 19.8 * S;
+    const id = 'mm' + (++mmId);
+    let s = `<svg class="mm" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opt.aria || 'Bản đồ các tuyến xe')}"><defs>` +
+      VCOL.map((c, k) => `<marker id="${id}-${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0,0L10,5L0,10z" fill="${c}"/></marker>`).join('') + '</defs>';
+    (routes || []).forEach((r, k) => {
+      const seq = [r.o].concat(r.ids, [r.d]), col = VCOL[k % VCOL.length];
+      for (let i = 0; i + 1 < seq.length; i++) {
+        const a = E.nodes[seq[i]], b = E.nodes[seq[i + 1]];
+        const x1 = X(a.x), y1 = Y(a.y), x2 = X(b.x), y2 = Y(b.y), L = Math.hypot(x2 - x1, y2 - y1) || 1;
+        const ux = (x2 - x1) / L, uy = (y2 - y1) / L, ox = -uy * 3, oy = ux * 3; // lệch sang trái 3px để đường đi và về không chồng nhau
+        const ca = a.t ? 13 : 14, cb = b.t ? 16 : 16;
+        s += `<line x1="${(x1 + ux * ca + ox).toFixed(1)}" y1="${(y1 + uy * ca + oy).toFixed(1)}" x2="${(x2 - ux * cb + ox).toFixed(1)}" y2="${(y2 - uy * cb + oy).toFixed(1)}" stroke="${col}" stroke-width="3" stroke-linecap="round" marker-end="url(#${id}-${k})"/>`;
       }
-    };
-    const oneGen = () => { do step(); while (ph !== 0); };
-    function stop() { if (timer) { clearInterval(timer); timer = null; const b = $(el, '#gd-auto'); if (b) b.textContent = 'Tự chạy'; } }
-    const draw = () => {
-      $(el, '#gd-ph').innerHTML = phaseBar(PH, ph) + `<div class="mut" style="font-size:14px">Thế hệ <b style="color:#fff">${gen}</b> · bấm "Bước tiếp" để đi qua từng bước của một thế hệ</div>`;
-      $(el, '#gd-mpv').textContent = (+$(el, '#gd-mp').value).toFixed(2);
-      const ax = U.axes(svg, { ratio: 0.5, minH: 230, xmin: 0, xmax: 255, ymin: 1.8, ymax: 5.5, xlab: 'Vị trí x (giải mã từ 8 bit)', ylab: 'Độ cao' });
-      let d = `M${ax.X(0)},${ax.Y(1.8)}`;
-      F.forEach((v, x) => { d += `L${ax.X(x)},${ax.Y(v)}`; });
-      U.svgEl('path', { d: d + `L${ax.X(255)},${ax.Y(1.8)}z`, fill: 'rgba(79,193,198,.08)', stroke: '#a9b3d6', 'stroke-width': 1.6 }, svg);
-      U.svgEl('path', { d: `M${ax.X(GX)},${ax.Y(FMIN) + 4}l-6,12h12z`, fill: '#e8452c' }, svg);
-      const dot = (s, style) => {
-        const cx = ax.X(s.x), cy = ax.Y(s.f);
-        U.svgEl('circle', { cx, cy, r: 7, fill: style.fill || 'none', stroke: style.stroke || 'none', 'stroke-width': 2.5, opacity: style.op || 1 }, svg);
-        if (style.lab) { const t = U.svgEl('text', { x: cx, y: cy - 11, 'text-anchor': 'middle', fill: '#fff', 'font-size': 11, 'font-weight': 700, opacity: style.op || 1 }, svg); t.textContent = s.n; }
-      };
-      const chosen = new Set(pairs ? pairs.flat().map(t => t.w) : []);
-      pop.forEach((s, i) => dot(s, { fill: '#4fc1c6', op: ph >= 2 && ph < 4 ? 0.3 : ph === 4 && !s.keep ? 0.25 : ph === 1 && !chosen.has(i) ? 0.35 : 1, lab: ph <= 1, stroke: ph === 1 && chosen.has(i) ? '#fff' : null }));
-      if (kids) kids.forEach(s => dot(s, { stroke: '#f7e463', fill: ph === 4 && s.keep ? '#f7e463' : 'none', op: ph === 4 && !s.keep ? 0.3 : 1, lab: true }));
-      const m = $(el, '#gd-msg'), tab = $(el, '#gd-tab');
-      const row = (s, note, opt) => `<tr class="${opt && opt.hl ? 'hl' : ''}"><td><b>${s.n}</b></td><td>${bitsHTML(s, opt || {})}${note ? `<small class="note-l">${note}</small>` : ''}</td><td class="n">${s.x}</td><td class="n">${s.f.toFixed(2)}</td></tr>`;
-      const th = `<thead><tr><th>Cá thể</th><th>Nhiễm sắc thể (8 bit)</th><th class="n">x</th><th class="n">Độ cao</th></tr></thead>`;
-      if (ph === 0) {
-        m.innerHTML = `<strong>Quần thể thế hệ ${gen}.</strong> Mỗi cá thể là một chuỗi 8 bit (<em>nhiễm sắc thể</em>). Đổi chuỗi bit sang số được vị trí $x$ từ 0 đến 255 (<em>giải mã</em>). Độ cao tại $x$ cho biết cá thể tốt hay kém (<em>độ thích nghi</em>): càng thấp càng tốt.` +
-          (gen === 0 ? ` Quần thể ban đầu được đặt ở phía trái (x &lt; 110) để bạn thấy nó di chuyển dần sang đáy sâu nhất ở x = ${GX}.` : '') +
-          (best(pop) <= FMIN + 0.05 ? ` <strong style="color:#f7e463">Đã có cá thể xuống tới đáy sâu nhất (x ≈ ${GX}) sau ${gen} thế hệ.</strong>` : '');
-        tab.innerHTML = th + '<tbody>' + pop.map(s => row(s, s.f <= best(pop) + 1e-9 ? 'tốt nhất' : '', { hl: s.f <= best(pop) + 1e-9 })).join('') + '</tbody>';
-      } else if (ph === 1) {
-        m.innerHTML = `<strong>Chọn lọc bằng giải đấu.</strong> Mỗi trận bốc ngẫu nhiên 2 cá thể; ai thấp hơn thắng và được làm cha mẹ. Cá thể tốt thắng nhiều trận nên được chọn nhiều lần; cá thể kém vẫn có cơ hội nếu gặp đối thủ kém hơn. Viền trắng: cá thể được chọn.`;
-        tab.innerHTML = `<thead><tr><th>Cặp</th><th>Cha (thắng – thua)</th><th>Mẹ (thắng – thua)</th></tr></thead><tbody>` +
-          pairs.map(([a, b], k) => `<tr><td>${k + 1}</td><td><b>${pop[a.w].n}</b> (${pop[a.w].f.toFixed(2)}) – ${pop[a.l].n} (${pop[a.l].f.toFixed(2)})</td><td><b>${pop[b.w].n}</b> (${pop[b.w].f.toFixed(2)}) – ${pop[b.l].n} (${pop[b.l].f.toFixed(2)})</td></tr>`).join('') + '</tbody>';
-      } else if (ph === 2) {
-        const nc = kids.filter(k => k.copy).length / 2;
-        m.innerHTML = `<strong>Lai ghép một điểm.</strong> Mỗi cặp cắt ở cùng một chỗ (vạch vàng). Con thứ nhất lấy phần đầu của cha (xanh) và phần sau của mẹ (vàng); con thứ hai ngược lại. Con thừa hưởng một phần của cả hai nên thường nằm "giữa" cha mẹ hoặc ở chỗ mới.` + (nc ? ` ${nc} cặp không lai ghép (xác suất 10%), con là bản sao của cha mẹ.` : '');
-        tab.innerHTML = th + '<tbody>' + kids.map(s => row(s, 'con của ' + s.from.join(' × '))).join('') + '</tbody>';
-      } else if (ph === 3) {
-        const nf = kids.reduce((s, k) => s + k.flips.length, 0);
-        m.innerHTML = `<strong>Đột biến.</strong> Mỗi bit có xác suất mp = ${(+$(el, '#gd-mp').value).toFixed(2)} bị lật 0 ↔ 1 (ô đỏ). Lần này có ${nf} bit bị lật. Đột biến đưa con tới những chỗ mà cha mẹ chưa từng đến, nhờ vậy quần thể không bị kẹt ở một thung lũng.`;
-        tab.innerHTML = th + '<tbody>' + kids.map(s => row(s, s.flips.length ? `x: ${s.before} → ${s.x}` : 'không đổi', { flip: true })).join('') + '</tbody>';
-      } else {
-        const el2 = $(el, '#gd-el').checked;
-        m.innerHTML = el2 ? `<strong>Thay thế, giữ ưu tú.</strong> Gộp 8 cha mẹ và 8 con, giữ 8 cá thể thấp nhất (tô vàng). Cá thể tốt nhất không bao giờ bị mất, nên đường "tốt nhất" ở biểu đồ dưới chỉ đi xuống hoặc đứng yên.`
-          : `<strong>Thay thế toàn bộ.</strong> 8 con thay hết 8 cha mẹ, kể cả khi con kém hơn. Cá thể tốt nhất có thể bị mất: đường "tốt nhất" ở biểu đồ dưới có lúc đi lên.`;
-        tab.innerHTML = th + '<tbody>' + merged.slice().sort((a, b) => a.f - b.f).map(s => row(s, s.keep ? 'giữ lại' : 'bị loại', { hl: s.keep })).join('') + '</tbody>';
-      }
-      if (window.APP) APP.math(m);
-      U.lines($(el, '#gd-hist'), [{ data: hist.map(h => [h[0], h[2]]), color: '#4fc1c6' }, { data: hist.map(h => [h[0], h[1]]), color: '#f7e463' },
-        { data: [[0, FMIN], [Math.max(1, gen), FMIN]], color: '#e8452c', dash: '5 4', w: 1.4 }], { ratio: 0.4, minH: 170, xlab: 'Thế hệ', ylab: 'Độ cao', yfmt: v => v.toFixed(1) });
-    };
-    $(el, '#gd-next').addEventListener('click', () => { stop(); step(); draw(); });
-    $(el, '#gd-gen').addEventListener('click', () => { stop(); oneGen(); draw(); });
-    $(el, '#gd-auto').addEventListener('click', () => {
-      if (timer) { stop(); return; }
-      $(el, '#gd-auto').textContent = 'Dừng';
-      timer = setInterval(() => { if (!el.isConnected || gen >= 60 || !el.offsetParent) { stop(); return; } oneGen(); draw(); }, 350);
     });
-    $(el, '#gd-reset').addEventListener('click', () => { seed++; reset(); draw(); });
-    $(el, '#gd-mp').addEventListener('input', () => { $(el, '#gd-mpv').textContent = (+$(el, '#gd-mp').value).toFixed(2); });
-    reset(); draw();
-    U.onResize(svg, draw);
+    for (const c of E.customers) {
+      const x = X(c.x), y = Y(c.y);
+      if (opt.hi && opt.hi.has(num(c.id))) s += `<circle cx="${x}" cy="${y}" r="17" fill="none" stroke="#e8452c" stroke-width="3"/>`;
+      s += `<circle cx="${x}" cy="${y}" r="12.5" fill="${c.q ? '#4fc1c6' : '#f7e463'}" stroke="#0b1433" stroke-width="1.5"/><text x="${x}" y="${y + 4.2}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0b1433">${c.sid}</text>`;
+    }
+    for (const d of E.depots) {
+      const x = X(d.x), y = Y(d.y);
+      s += d.t === 'D' ? `<rect x="${x - 12}" y="${y - 12}" width="24" height="24" rx="4" fill="#3b4fd8" stroke="#fff" stroke-width="1.5"/><text x="${x}" y="${y + 4.5}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">D</text>`
+        : `<path d="M${x},${y - 15}L${x + 15},${y + 11}L${x - 15},${y + 11}z" fill="#e8452c" stroke="#fff" stroke-width="1.5"/><text x="${x}" y="${y + 7}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">P</text>`;
+    }
+    return s + '</svg>';
+  };
+  const chips = (c, cls) => `<span class="kcs">${c.map((k, i) => `<span class="kc ${cls ? cls(k, i) : ''}">K${k}</span>`).join('')}</span>`;
+  const tag = (t, cls) => `<span class="tag ${cls || ''}">${t}</span>`;
+  const card = (s, o) => {
+    o = o || {};
+    return `<div class="pc ${o.cls || ''}"><div class="pc-h"><b>${esc(o.name || s.n)}</b>${o.tag || ''}<span class="pc-c">${o.hide ? '? USD' : usd(s.TOC)}</span></div>` +
+      `<small class="mut pc-s">${o.hide ? 'chưa chấm điểm' : `${s.NV} xe · ${fmt(s.TD, 0)} km`}</small>` +
+      miniMap(s.routes, { hi: o.hi, aria: 'Các tuyến xe của phương án ' + (o.name || s.n) }) +
+      `<div class="pc-o"><small class="mut">Thứ tự ghé:</small> ${chips(s.c, o.chip)}</div>${o.foot ? `<small class="pc-f">${o.foot}</small>` : ''}</div>`;
+  };
+  const routeLines = s => s.routes.map((r, i) => `<div><b style="color:${VCOL[i % 4]}">Xe ${i + 1}:</b> ${routeTxt(r)}</div>`).join('');
+  const mapLegend = `<div class="legend"><span><i style="background:#3b4fd8"></i>D: kho xuất hàng</span><span><i style="background:#e8452c"></i>P: kho nhận hàng</span><span><i style="background:#4fc1c6;border-radius:50%"></i>khách cần giao hàng</span><span><i style="background:#f7e463;border-radius:50%"></i>khách gửi hàng (xe đến gom)</span><span>mỗi màu đường là một xe</span></div>`;
+  // Lai ghép kiểu "giữ một đoạn": con giữ nguyên ô x..y của A, các ô còn lại điền khách còn thiếu theo thứ tự trong B
+  const oxCross = (A, B, x, y) => {
+    const ch = Array(A.length).fill(0), src = Array(A.length).fill('fb');
+    for (let i = x; i <= y; i++) { ch[i] = A[i]; src[i] = 'fa seg'; }
+    const rest = B.filter(k => !ch.includes(k));
+    let j = 0;
+    for (let i = 0; i < ch.length; i++) if (!ch[i]) ch[i] = rest[j++];
+    return { c: ch, src };
+  };
+  // Đọc danh sách thành tuyến (giải mã) từng bước, kể lại bằng lời
+  const readSteps = c => {
+    const out = []; let cur = [], v = 1;
+    for (const k of c) {
+      const id = idOf('K' + k), next = cur.concat(id);
+      if (cur.length && !V.capOk(E, next)) {
+        const peak = Math.max(...V.loadProfile(E, next));
+        out.push({ k, v: v + 1, txt: `nếu thêm vào Xe ${v} thì xe phải chở ${peak} > 10: <b>quá tải</b>, gọi <b>Xe ${v + 1}</b>` });
+        v++; cur = [id];
+      } else { out.push({ k, v, txt: cur.length ? `vẫn chở được, lên <b>Xe ${v}</b>` : `lên <b>Xe ${v}</b>` }); cur = next; }
+    }
+    return out;
   };
 
   /* =====================================================================
-     2. Giải phẫu: gen, nhiễm sắc thể, giải mã, cá thể, độ thích nghi, quần thể
+     2. Chín khái niệm cơ bản của GA, minh hoạ bằng ví dụ 6 khách
      ===================================================================== */
-  DEMOS.giaiphau = el => {
-    const r = V.rng(21);
-    const chroms = [[4, 5, 1, 2, 6, 3]].concat(Array.from({ length: 4 }, () => r.shuffle([1, 2, 3, 4, 5, 6])));
-    const pop = chroms.map((c, i) => Object.assign(V.evaluate(E, K(c)), { c, n: 'Cá thể ' + (i + 1) }));
-    let sel = 0, term = 'ca', gpos = 0;
-    const TERMS = {
-      gen: ['Gen', 'Một ô trên nhiễm sắc thể. Ở bài toán này mỗi gen là một khách hàng: số 1–6 là K1–K6 (xanh: khách giao, vàng: khách gom).'],
-      nst: ['Nhiễm sắc thể', 'Dãy gen xếp theo một thứ tự, ở đây là một hoán vị của 6 khách. Nó chỉ nói "xét khách theo thứ tự nào", chưa nói xe nào đi đâu.'],
-      giaima: ['Giải mã', 'Quy tắc biến nhiễm sắc thể thành lời giải thật: duyệt từ trái sang phải, xếp khách vào xe đang mở, xe sắp quá tải thì mở xe mới, chọn kho theo dạng tuyến.'],
-      ca: ['Cá thể', 'Một lời giải đầy đủ: nhiễm sắc thể cùng các tuyến xe giải mã ra từ nó.'],
-      thichnghi: ['Độ thích nghi', 'Con số cho biết cá thể tốt đến đâu. Ở đây dùng hai mục tiêu: TOC\' (USD) và số xe NV, càng nhỏ càng tốt.'],
-      qt: ['Quần thể', 'Nhiều cá thể cùng tồn tại. GA cải thiện cả quần thể qua các thế hệ, không chỉ sửa một lời giải. Bấm một cá thể để xem bên phải.'],
+  DEMOS.khainiem = el => {
+    const A = Object.assign(ev6([6, 2, 1, 3, 4, 5]), { n: 'A' }), B = Object.assign(ev6([4, 5, 1, 2, 6, 3]), { n: 'B' });
+    const C = Object.assign(ev6([1, 2, 3, 4, 5, 6]), { n: 'C' }), Dd = Object.assign(ev6([6, 5, 4, 3, 2, 1]), { n: 'D' });
+    const X1 = oxCross(A.c, B.c, 3, 5), X2 = oxCross(B.c, A.c, 3, 5);
+    const CON1 = Object.assign(ev6(X1.c), { n: 'Con 1' }), CON2 = Object.assign(ev6(X2.c), { n: 'Con 2' });
+    const TRUOC = Object.assign(ev6([1, 2, 6, 3, 5, 4]), { n: 'Trước' }), SAU = Object.assign(ev6([1, 2, 6, 3, 4, 5]), { n: 'Sau' });
+    const o = opt6();
+    const bar = (s, max) => {
+      const mc = s.MC, tc = s.TC, pc = s.PC, w = v => (v / max * 100).toFixed(1) + '%';
+      return `<div class="cbar"><b>${s.n}</b><span class="cb"><i style="width:${w(mc)};background:#3b4fd8"></i><i style="width:${w(tc)};background:#4fc1c6"></i><i style="width:${w(pc)};background:#e8452c"></i></span><span class="n">${usd(s.TOC)}</span></div>`;
     };
-    el.innerHTML = head('Các thành phần của thuật toán di truyền', 'Bấm vào một thuật ngữ để thấy nó nằm ở đâu') +
-      `<div class="ctl" role="group" aria-label="Thuật ngữ">${Object.entries(TERMS).map(([k, v]) => `<button data-term="${k}">${v[0]}</button>`).join('')}</div>
-       <p class="out say" id="gp-def" aria-live="polite"></p>
-       <div class="anat">
-         <div class="an-box" data-t="qt"><h5>Quần thể (5 cá thể)</h5><div id="gp-pop"></div></div>
-         <div class="an-box" data-t="ca"><h5 id="gp-name"></h5>
-           <div class="an-part" data-t="nst"><small class="mut">Nhiễm sắc thể · bấm một gen</small><div class="chrom" id="gp-ch"></div></div>
-           <div class="an-part" data-t="giaima"><small class="mut">Giải mã ra các tuyến</small><div id="gp-rt"></div></div>
-           <svg class="viz" id="gp-map" role="img" aria-label="Các tuyến của cá thể đang chọn"></svg>
-           <div class="an-part" data-t="thichnghi"><small class="mut">Độ thích nghi</small><div class="readout" id="gp-fit" style="margin:4px 0 0"></div></div>
-         </div>
-       </div>`;
+    const cyc = ['Chấm điểm', 'Chọn lọc', 'Lai ghép', 'Đột biến', 'Giữ lại'];
+    const P = [
+      { t: 'Phương án lộ trình', ga: 'cá thể (còn gọi là một lời giải)',
+        say: 'Một câu trả lời đầy đủ cho câu hỏi của người điều phối: <em>cần mấy xe, mỗi xe ghé những khách nào, theo thứ tự nào</em>. Thuật toán di truyền (GA) gọi mỗi phương án như vậy là một <strong>cá thể</strong>, giống một con vật trong đàn.',
+        ex: `Phương án C dùng 3 xe:${routeLines(C)}Tổng chi phí một ngày: ${usd(C.TOC)}.`,
+        fig: () => `<div class="pcs one">${card(C, { name: 'Phương án C' })}</div>` },
+      { t: 'Ghi phương án thành một danh sách', ga: 'mã hoá; danh sách gọi là <strong>nhiễm sắc thể</strong>, mỗi ô trong danh sách là một <strong>gen</strong>; đọc danh sách ra tuyến xe gọi là <strong>giải mã</strong>',
+        say: 'Vẽ cả bản đồ thì máy khó xáo trộn, ghép nối. Vì vậy mỗi phương án được ghi gọn thành <strong>danh sách thứ tự ghé khách</strong>, ví dụ K1 K2 K3 K4 K5 K6. Muốn biết danh sách nghĩa là các xe đi thế nào, đọc từ trái sang phải: cho khách lên xe đang chạy; nếu thêm khách mà xe phải chở quá 10 đơn vị hàng thì gọi xe mới. Kho xuất phát và kho về do quy tắc ở Mục 2.1 tự chọn.',
+        ex: 'Danh sách K1 K2 K3 K4 K5 K6 đọc ra đúng 3 xe của phương án C ở trên.',
+        fig: () => { const st = readSteps(C.c); return `<div class="kcs big">${C.c.map((k, i) => `<span class="kc v${st[i].v}">K${k}</span>`).join('')}</div><ol class="rd">${st.map(x => `<li><span class="kc v${x.v}">K${x.k}</span> ${x.txt}</li>`).join('')}</ol>`; } },
+      { t: 'Quần thể', wide: true, ga: 'quần thể (population)',
+        say: 'Một <strong>nhóm nhiều phương án lộ trình khác nhau</strong> được xét cùng lúc, như nhiều bản nháp lịch chạy xe đặt cạnh nhau để so sánh. Có nhiều phương án thì có nhiều "nguyên liệu" để phối với nhau. Đề tài dùng 100 phương án; ở đây chỉ vẽ 4.',
+        ex: 'Quần thể 4 phương án A, B, C, D. Lúc đầu máy xếp ngẫu nhiên nên chưa biết phương án nào tốt.',
+        fig: () => `<div class="pcs four">${[A, B, C, Dd].map(s => card(s, { hide: true })).join('')}</div>` },
+      { t: 'Chấm điểm phương án', ga: 'độ thích nghi (fitness)',
+        say: 'Mỗi phương án được tính <strong>tổng chi phí một ngày</strong> = tiền dùng xe (khoảng 110 USD mỗi xe) + tiền nhiên liệu (khoảng 0,49 USD mỗi km) + tiền phạt nếu đến sớm hoặc trễ giờ khách hẹn. <strong>Chi phí càng thấp thì phương án càng "khoẻ"</strong>, càng dễ sống sót. Đề tài còn xét cả số xe, nhưng ý tưởng giữ nguyên.',
+        ex: `A rẻ nhất (2 xe). D đắt nhất vì cần tới 4 xe. Riêng tiền xe đã chiếm phần lớn chi phí, nên bớt được một xe là lợi nhất.`,
+        fig: () => { const L = [A, B, C, Dd].sort((a, b) => a.TOC - b.TOC), mx = L[L.length - 1].TOC; return L.map(s => bar(s, mx)).join('') + `<div class="legend"><span><i style="background:#3b4fd8"></i>tiền dùng xe</span><span><i style="background:#4fc1c6"></i>tiền nhiên liệu</span><span><i style="background:#e8452c"></i>tiền phạt sai giờ</span></div>`; } },
+      { t: 'Chọn lọc', wide: true, ga: 'chọn lọc (selection)',
+        say: 'Chọn những phương án tốt để làm <strong>bố mẹ</strong> sinh ra phương án mới; <strong>phương án xấu (đắt) ít khi được chọn nên dần bị bỏ đi</strong>. Cách đề tài dùng giống một trận đấu: bốc thăm 2 phương án, phương án rẻ hơn thắng và được làm bố hoặc mẹ. Phương án trung bình vẫn có thể thắng nếu gặp đối thủ kém hơn, nhờ vậy quần thể không chỉ toàn một kiểu.',
+        ex: 'Trận 1 bốc A và D: A rẻ hơn nên A làm <strong>Bố</strong>. Trận 2 bốc B và C: B rẻ hơn nên B làm <strong>Mẹ</strong>. C và D không được chọn lần này.',
+        fig: () => `<div class="mt">${[[A, Dd, 'Bố'], [B, C, 'Mẹ']].map(([w, l, r], i) => `<div class="mt-r"><span class="mut">Trận ${i + 1}</span><span class="mt-w">${w.n} · ${usd(w.TOC)}</span><span class="mut">gặp</span><span class="mt-l">${l.n} · ${usd(l.TOC)}</span><span>→ <b>${w.n}</b> thắng, làm <b>${r}</b></span></div>`).join('')}</div>
+          <div class="pcs four">${[A, B, C, Dd].map(s => card(s, { cls: s === A || s === B ? 'win' : 'out', tag: s === A ? tag('Bố', 'g') : s === B ? tag('Mẹ', 'g') : tag('không được chọn', 'x') })).join('')}</div>` },
+      { t: 'Lai ghép', wide: true, ga: 'lai ghép (crossover)',
+        say: 'Lấy hai phương án bố mẹ, <strong>ghép một đoạn đường của bên này với phần còn lại của bên kia</strong> để được phương án con. Cách ghép đơn giản: con giữ nguyên một đoạn trong danh sách của Bố (đúng vị trí cũ); các ô còn trống điền những khách còn thiếu theo đúng thứ tự họ xuất hiện trong danh sách của Mẹ. Nhờ vậy mỗi khách vẫn có mặt đúng một lần.',
+        ex: `Bố A có tuyến tốt D → K3 → K4 → K5 → P. Mẹ B có tuyến tốt D → K1 → K2 → K6 → P. Con 1 giữ đoạn K3 K4 K5 của Bố, điền K1, K2, K6 theo thứ tự của Mẹ, thừa hưởng cả hai tuyến tốt: ${usd(CON1.TOC)}, rẻ hơn cả bố (${usd(A.TOC)}) lẫn mẹ (${usd(B.TOC)}). Đó cũng là phương án rẻ nhất có thể của ví dụ này. Con 2 làm ngược lại (giữ đoạn của Mẹ, điền theo thứ tự của Bố) được ${usd(CON2.TOC)}.`,
+        fig: () => `<div class="xo">
+            <div><b>Bố A</b>${chips(A.c, (k, i) => (i >= 3 ? 'fa seg' : 'dim'))}</div>
+            <div><b>Mẹ B</b>${chips(B.c, k => (X1.c.slice(0, 3).includes(k) ? 'fb' : 'dim'))}</div>
+            <div><b>Con 1</b>${chips(CON1.c, (k, i) => X1.src[i])}</div></div>
+          <div class="legend"><span><i style="background:#8b9bff"></i>đoạn giữ nguyên của Bố</span><span><i style="background:#ff9f5a"></i>khách còn thiếu, xếp theo thứ tự của Mẹ</span></div>
+          <div class="pcs">${card(A, { name: 'Bố A', chip: (k, i) => (i >= 3 ? 'fa seg' : '') })}${card(B, { name: 'Mẹ B', chip: k => (X1.c.slice(0, 3).includes(k) ? 'fb' : '') })}${card(CON1, { name: 'Con 1', cls: 'best', tag: tag('rẻ nhất', 'g'), chip: (k, i) => X1.src[i] })}</div>` },
+      { t: 'Đột biến', wide: true, ga: 'đột biến (mutation)',
+        say: 'Thỉnh thoảng, <strong>đổi chỗ ngẫu nhiên hai khách</strong> trong danh sách của một phương án con, giống người điều phối "thử đổi xem sao". Có lúc tốt hơn, có lúc tệ hơn; phương án tệ sẽ bị loại ở bước sau. Đột biến tạo ra điều mới mà cả bố lẫn mẹ đều không có, nhờ đó cả nhóm không bị kẹt.',
+        ex: `Phương án "Trước" cho xe đi K3 → K5 → K4 nên tới K5 lúc 8:20, sớm 25 phút so với giờ hẹn 8:45, bị phạt. Đổi chỗ K5 và K4: xe đi K3 → K4 → K5, tới K5 lúc 8:40, chỉ sớm 5 phút. Đường dài hơn một chút nhưng tiền phạt giảm nhiều hơn, tổng chi phí giảm từ ${usd(TRUOC.TOC)} xuống ${usd(SAU.TOC)}.`,
+        fig: () => `<div class="pcs two">${card(TRUOC, { name: 'Trước', hi: new Set([4, 5]), chip: (k) => (k === 4 || k === 5 ? 'hot' : '') })}${card(SAU, { name: 'Sau khi đổi K5 ↔ K4', cls: 'best', hi: new Set([4, 5]), chip: (k) => (k === 4 || k === 5 ? 'hot' : '') })}</div>` },
+      { t: 'Giữ lại phương án tốt', ga: 'thay thế, giữ ưu tú (elitism)',
+        say: 'Gộp các phương án cũ với các phương án con vừa sinh, xếp từ rẻ đến đắt, <strong>chỉ giữ lại đủ số lượng phương án rẻ nhất</strong> cho vòng sau; phần còn lại bị bỏ. Như vậy số phương án không tăng mãi, và phương án tốt nhất đã tìm được không bao giờ bị mất.',
+        ex: 'Quần thể có 4 chỗ. Gộp 4 phương án cũ với 2 con thành 6, giữ 4 phương án rẻ nhất; C và D bị bỏ.',
+        fig: () => { const L = [A, B, C, Dd, CON1, CON2].sort((a, b) => a.TOC - b.TOC); return `<div class="keep">${L.map((s, i) => `<div class="${i < 4 ? 'k' : 'x'}"><b>${s.n}</b><span>${usd(s.TOC)} · ${s.NV} xe</span><span>${s === CON1 || s === CON2 ? 'con mới' : 'cũ'}</span><span>${i < 4 ? '✓ giữ lại' : '✗ bỏ'}</span></div>`).join('')}</div>`; } },
+      { t: 'Thế hệ', ga: 'thế hệ (generation)',
+        say: 'Một vòng gồm năm việc: chấm điểm → chọn lọc → lai ghép → đột biến → giữ lại. Mỗi vòng gọi là một <strong>thế hệ</strong>. Lặp lại nhiều thế hệ (đề tài: 150), quần thể tốt dần lên, giống giống lúa được chọn lọc qua nhiều vụ. Hết số vòng thì lấy phương án tốt nhất làm kết quả.',
+        ex: `Ở các ví dụ trên, chỉ một lần lai ghép đã ra phương án ${usd(o.TOC)}, rẻ nhất có thể. Đó là may mắn của ví dụ nhỏ; thường cần nhiều thế hệ, và với hàng trăm khách thì cần hàng trăm thế hệ. Phần ngay sau đây cho bạn tự bấm chạy từng thế hệ.`,
+        fig: () => `<div class="cyc">${cyc.map((x, i) => `<span><b>${i + 1}</b>${x}</span>`).join('<i>→</i>')}<i>↺</i></div><p class="mut" style="font-size:14px;margin:.4em 0 0">Hết một vòng thì quay lại bước 1 với quần thể mới.</p>` },
+    ];
+    let k = 0;
+    el.innerHTML = head('Chín khái niệm cơ bản của thuật toán di truyền', 'Mỗi khái niệm: nói đơn giản, tên gọi trong GA, ví dụ trên bài toán 6 khách') +
+      `<div id="kn-ph"></div><div class="ctl"><button id="kn-prev">← Khái niệm trước</button><button class="pri" id="kn-next">Khái niệm tiếp →</button></div><div id="kn-body" aria-live="polite"></div>`;
     const draw = () => {
-      const s = pop[sel];
-      el.querySelectorAll('[data-term]').forEach(b => b.setAttribute('aria-pressed', b.dataset.term === term));
-      $(el, '#gp-pop').innerHTML = pop.map((p, i) => `<button class="an-row ${i === sel ? 'on' : ''}" data-i="${i}"><span>${p.n}</span><span class="chrom" style="margin:0">${p.c.map(k => geneSm(k)).join('')}</span><span class="mut">${fmt(p.TOC, 0)} USD · ${p.NV} xe</span></button>`).join('');
-      $(el, '#gp-name').textContent = s.n + ' (đang chọn)';
-      $(el, '#gp-ch').innerHTML = s.c.map((k, i) => `<button class="gene ${E.nodes[idOf('K' + k)].q ? 'd' : 'p'} ${term === 'gen' && i === gpos ? 'glow-g' : ''}" data-g="${i}" aria-label="Gen ${i + 1}: K${k}">${k}</button>`).join('');
-      $(el, '#gp-rt').innerHTML = s.routes.map((rt, i) => `<div><span class="pill" style="background:${U.COLORS[i]};color:#0b1433">Xe ${i + 1}</span> ${routeTxt(rt)}</div>`).join('');
-      $(el, '#gp-fit').innerHTML = `<div><b>${fmt(s.TOC, 2)}</b><span>TOC' (USD)</span></div><div><b>${s.NV}</b><span>số xe NV</span></div>`;
-      U.map($(el, '#gp-map'), E, s.routes, { labels: true, arrows: true, ratio: 0.6 });
-      el.querySelectorAll('[data-t]').forEach(x => x.classList.toggle('glow', x.dataset.t === term || (term === 'gen' && x.dataset.t === 'nst')));
-      let def = `<strong>${TERMS[term][0]}:</strong> ${TERMS[term][1]}`;
-      if (term === 'gen') { const c = E.nodes[idOf('K' + s.c[gpos])]; def += ` Gen ở vị trí ${gpos + 1} là <strong>${c.sid}</strong>: ${c.q ? 'giao ' + c.q : 'gom ' + c.p} đơn vị, muốn được phục vụ từ ${hm(c.l)} đến ${hm(c.r)}.`; }
-      $(el, '#gp-def').innerHTML = def;
-      el.querySelectorAll('#gp-pop [data-i]').forEach(b => b.addEventListener('click', () => { sel = +b.dataset.i; term = 'qt'; draw(); }));
-      el.querySelectorAll('#gp-ch [data-g]').forEach(b => b.addEventListener('click', () => { gpos = +b.dataset.g; term = 'gen'; draw(); }));
+      const p = P[k];
+      $(el, '#kn-ph').innerHTML = phaseBar(P.map((x, i) => (i + 1) + '. ' + x.t), k, 'data-k');
+      $(el, '#kn-body').innerHTML = `<div class="kn${p.wide ? ' wide' : ''}"><div class="kn-t"><h4>${k + 1}. ${p.t}</h4><p class="kn-ga">Trong GA gọi là: ${p.ga}</p><p>${p.say}</p><div class="kn-ex"><b>Ví dụ.</b> ${p.ex}</div></div><div class="kn-f">${p.fig()}</div></div>` + (k === 0 || k === 2 ? mapLegend : '');
+      $(el, '#kn-prev').disabled = k === 0;
+      $(el, '#kn-next').disabled = k === P.length - 1;
+      el.querySelectorAll('#kn-ph [data-k]').forEach(li => {
+        const go = () => { k = +li.dataset.k; draw(); };
+        li.addEventListener('click', go);
+        li.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+      });
     };
-    el.querySelectorAll('[data-term]').forEach(b => b.addEventListener('click', () => { term = b.dataset.term; draw(); }));
+    $(el, '#kn-prev').addEventListener('click', () => { if (k > 0) { k--; draw(); } });
+    $(el, '#kn-next').addEventListener('click', () => { if (k < P.length - 1) { k++; draw(); } });
     draw();
-    U.onResize($(el, '#gp-map'), draw);
+  };
+
+  /* =====================================================================
+     3. GA chạy từng bước trên ví dụ 6 khách, mỗi phương án là một thẻ bản đồ
+     ===================================================================== */
+  DEMOS.gagiaohang = el => {
+    const N = 6, PH = ['1. Quần thể', '2. Chấm điểm', '3. Chọn lọc', '4. Lai ghép', '5. Đột biến', '6. Giữ lại'];
+    let rnd, pop, gen, ph, matches, pairs, kids, merged, cnt, hist, seed = 46;
+    const mk = (c, n) => Object.assign(ev6(c), { n });
+    const reset = () => {
+      rnd = V.rng(seed); gen = 0; ph = 0; cnt = 0; matches = pairs = kids = merged = null;
+      pop = Array.from({ length: N }, () => mk(rnd.shuffle([1, 2, 3, 4, 5, 6]), nameOf(cnt++)));
+      hist = [[0, Math.min(...pop.map(s => s.TOC)), pop.reduce((t, s) => t + s.TOC, 0) / N]];
+    };
+    el.innerHTML = head('Thuật toán di truyền chạy từng bước trên ví dụ 6 khách', 'Quần thể 6 phương án lộ trình · mỗi thẻ là một phương án') +
+      `<div id="ga-ph"></div>
+       <div class="ctl"><button class="pri" id="ga-next">Bước tiếp</button><button id="ga-gen">Chạy hết 1 thế hệ</button><button id="ga-20">Chạy 20 thế hệ</button><button id="ga-reset">Làm lại từ đầu</button></div>
+       <div class="ctl"><div class="field" style="flex:0 1 300px"><label for="ga-mp">Tỉ lệ đột biến: <b id="ga-mpv"></b> số phương án con</label><input type="range" id="ga-mp" min="0" max="1" step="0.1" value="0.5"></div></div>
+       <div class="readout" id="ga-out"></div>
+       <p class="out say" id="ga-msg" aria-live="polite"></p>
+       <div id="ga-extra"></div>
+       <div class="pcs" id="ga-cards"></div>
+       ${mapLegend}
+       <h4>Chi phí qua các thế hệ</h4><p class="mut" id="ga-hint" style="font-size:14px">Biểu đồ hiện ra từ thế hệ 1.</p><svg class="viz" id="ga-hist" role="img" aria-label="Chi phí rẻ nhất và trung bình của quần thể qua các thế hệ"></svg>
+       <div class="legend"><span><i style="background:#f7e463"></i>phương án rẻ nhất trong quần thể</span><span><i style="background:#4fc1c6"></i>trung bình cả quần thể</span><span><i style="background:#e8452c"></i>rẻ nhất có thể (đáp án GA không biết trước)</span></div>`;
+    const step = () => {
+      if (ph === 0) { pop.sort((a, b) => a.TOC - b.TOC); ph = 1; }
+      else if (ph === 1) {
+        matches = []; pairs = [];
+        const duel = () => { const [i, j] = rnd.sample2(N), a = pop[i], b = pop[j], w = a.TOC < b.TOC || (a.TOC === b.TOC && rnd() < 0.5) ? a : b; const m = { a, b, w }; matches.push(m); return w; };
+        for (let p = 0; p < N / 2; p++) pairs.push([duel(), duel()]);
+        ph = 2;
+      } else if (ph === 2) {
+        kids = [];
+        pairs.forEach(([F, M], p) => {
+          const L = 2 + rnd.int(2), x = rnd.int(6 - L + 1), y = x + L - 1;
+          const k1 = oxCross(F.c, M.c, x, y), k2 = oxCross(M.c, F.c, x, y);
+          kids.push(Object.assign(mk(k1.c, nameOf(cnt++)), { src: k1.src, bo: F, me: M, pair: p, seg: [x, y] }));
+          kids.push(Object.assign(mk(k2.c, nameOf(cnt++)), { src: k2.src, bo: M, me: F, pair: p, seg: [x, y], second: true }));
+        });
+        ph = 3;
+      } else if (ph === 3) {
+        const mp = +$(el, '#ga-mp').value;
+        kids = kids.map(k => {
+          if (rnd() < mp) {
+            const [i, j] = rnd.sample2(6), c = k.c.slice();
+            [c[i], c[j]] = [c[j], c[i]];
+            return Object.assign(mk(c, k.n), { before: k, sw: [k.c[i], k.c[j]] });
+          }
+          return Object.assign(k, { before: null, sw: null });
+        });
+        ph = 4;
+      } else if (ph === 4) {
+        merged = pop.concat(kids).sort((a, b) => a.TOC - b.TOC);
+        const keep = [], dup = [];
+        merged.forEach(s => { s.dup = keep.some(t => sigOf(t) === sigOf(s)); (s.dup ? dup : keep).push(s); });
+        const kept = keep.concat(dup).slice(0, N);
+        merged.forEach(s => { s.keep = kept.includes(s); });
+        ph = 5;
+      } else {
+        pop = merged.filter(s => s.keep).map(s => mk(s.c, s.n));
+        gen++; ph = 0; matches = pairs = kids = merged = null;
+        hist.push([gen, Math.min(...pop.map(s => s.TOC)), pop.reduce((t, s) => t + s.TOC, 0) / N]);
+      }
+    };
+    const oneGen = () => { do step(); while (ph !== 0); };
+    const draw = () => {
+      const o = opt6(), best = Math.min(...pop.map(s => s.TOC));
+      $(el, '#ga-ph').innerHTML = phaseBar(PH, ph) + `<div class="mut" style="font-size:14px">Thế hệ <b style="color:#fff">${gen}</b> · bấm "Bước tiếp" để đi qua từng bước</div>`;
+      $(el, '#ga-mpv').textContent = Math.round(+$(el, '#ga-mp').value * 100) + '%';
+      const shown = gen > 0 || ph > 0;
+      $(el, '#ga-out').innerHTML = `<div><b>${shown ? usd(best) : '?'}</b><span>rẻ nhất trong quần thể</span></div><div><b>${shown ? usd(pop.reduce((t, s) => t + s.TOC, 0) / N) : '?'}</b><span>trung bình quần thể</span></div><div><b>${usd(o.TOC)}</b><span>rẻ nhất có thể (thử hết 720 cách)</span></div>`;
+      let msg = '', extra = '', cards = '';
+      const isBest = s => s.TOC <= best + 1e-9;
+      if (ph === 0) {
+        if (gen === 0) {
+          msg = `<strong>Bước 1. Quần thể ban đầu.</strong> Máy xếp ngẫu nhiên ${N} phương án lộ trình, mỗi thẻ là một phương án (một <em>cá thể</em>). Dưới bản đồ là danh sách thứ tự ghé khách: máy chỉ cần nhớ danh sách này, rồi đọc từ trái sang phải để xếp khách lên xe, xe quá tải thì gọi xe mới. Chưa biết phương án nào tốt: bước sau sẽ chấm điểm.`;
+          cards = pop.map(s => card(s, { hide: true })).join('');
+        } else {
+          msg = `<strong>Bước 1. Quần thể thế hệ ${gen}:</strong> ${N} phương án được giữ lại từ vòng trước. Phương án rẻ nhất lúc đầu là ${usd(hist[0][1])}, giờ là ${usd(best)}.` +
+            (best <= o.TOC + 1e-6 ? ` <strong style="color:#f7e463">Đã tìm ra phương án rẻ nhất có thể.</strong>` : ' Chưa tới mức rẻ nhất có thể: chạy tiếp vài thế hệ nữa.');
+          cards = pop.slice().sort((a, b) => a.TOC - b.TOC).map(s => card(s, { cls: isBest(s) ? 'best' : '', tag: isBest(s) ? tag('rẻ nhất', 'g') : '' })).join('');
+        }
+      } else if (ph === 1) {
+        const w = pop[pop.length - 1];
+        msg = `<strong>Bước 2. Chấm điểm.</strong> Mỗi phương án được tính tổng chi phí một ngày: tiền dùng xe (≈ 110 USD mỗi xe) + tiền nhiên liệu theo km + tiền phạt đến sai giờ hẹn. Càng rẻ càng tốt (GA gọi con số này là <em>độ thích nghi</em>). Các thẻ đã được xếp từ rẻ đến đắt: rẻ nhất ${usd(best)}, đắt nhất ${usd(w.TOC)} với ${w.NV} xe.`;
+        cards = pop.map((s, i) => card(s, { cls: i === 0 ? 'best' : '', tag: i === 0 ? tag('rẻ nhất', 'g') : i === N - 1 ? tag('đắt nhất', 'x') : '' })).join('');
+      } else if (ph === 2) {
+        const chosen = new Set(pairs.flat());
+        const out = pop.filter(s => !chosen.has(s));
+        msg = `<strong>Bước 3. Chọn lọc: bỏ bớt phương án xấu.</strong> Tổ chức ${matches.length} trận: mỗi trận bốc thăm 2 phương án, phương án rẻ hơn thắng và được làm bố hoặc mẹ. Phương án rẻ thường thắng nhiều trận nên có thể làm bố mẹ nhiều lần; ` +
+          (out.length ? `lần này ${out.map(s => s.n).join(', ')} không thắng trận nào nên không được sinh con.` : 'lần này phương án nào cũng thắng ít nhất một trận.');
+        extra = `<div class="mt">${matches.map((m, i) => { const l = m.w === m.a ? m.b : m.a; return `<div class="mt-r"><span class="mut">Trận ${i + 1}</span><span class="mt-w">${m.w.n} · ${usd(m.w.TOC)}</span><span class="mut">gặp</span><span class="mt-l">${l.n} · ${usd(l.TOC)}</span><span>→ <b>${m.w.n}</b> làm <b>${i % 2 ? 'Mẹ' : 'Bố'}</b> cặp ${(i >> 1) + 1}</span></div>`; }).join('')}</div>`;
+        cards = pop.map(s => { const r = []; pairs.forEach(([F, M], p) => { if (F === s) r.push('Bố ' + (p + 1)); if (M === s) r.push('Mẹ ' + (p + 1)); }); return card(s, { cls: r.length ? 'win' : 'out', tag: r.length ? tag(r.join(', '), 'g') : tag('không được chọn', 'x') }); }).join('');
+      } else if (ph === 3) {
+        const k0 = kids[0], [x, y] = k0.seg;
+        const better = kids.filter(k => k.TOC < Math.min(k.bo.TOC, k.me.TOC) - 1e-9).length;
+        msg = `<strong>Bước 4. Lai ghép: hai phương án bố mẹ tạo ra phương án con.</strong> Mỗi cặp sinh 2 con. Con giữ nguyên một đoạn trong danh sách của một bên (ô tím, viền vàng), các ô còn lại điền những khách còn thiếu theo thứ tự của bên kia (ô cam). Mỗi khách vẫn có mặt đúng một lần.` +
+          (better ? ` Có ${better} con rẻ hơn cả bố lẫn mẹ của nó.` : ' Lần này chưa con nào rẻ hơn cả bố lẫn mẹ; không sao, vòng sau sẽ khác.');
+        extra = `<div class="xo"><p class="mut" style="margin:0 0 4px;font-size:14px">Cặp 1, con thứ nhất: giữ ô ${x + 1}–${y + 1} của ${k0.bo.n}, phần còn lại theo thứ tự của ${k0.me.n}</p>
+          <div><b>${k0.bo.n}</b>${chips(k0.bo.c, (k, i) => (i >= x && i <= y ? 'fa seg' : 'dim'))}</div>
+          <div><b>${k0.me.n}</b>${chips(k0.me.c, k => (k0.c.indexOf(k) < x || k0.c.indexOf(k) > y ? 'fb' : 'dim'))}</div>
+          <div><b>${k0.n}</b>${chips(k0.c, (k, i) => k0.src[i])}</div></div>`;
+        cards = kids.map(k => card(k, { chip: (kk, i) => k.src[i], foot: `con của ${k.bo.n} (đoạn tím) × ${k.me.n} (ô cam)`, cls: k.TOC < Math.min(k.bo.TOC, k.me.TOC) - 1e-9 ? 'best' : '', tag: k.TOC < Math.min(k.bo.TOC, k.me.TOC) - 1e-9 ? tag('rẻ hơn bố mẹ', 'g') : '' })).join('');
+      } else if (ph === 4) {
+        const m = kids.filter(k => k.sw);
+        msg = `<strong>Bước 5. Đột biến.</strong> Mỗi phương án con có ${Math.round(+$(el, '#ga-mp').value * 100)}% khả năng bị đổi chỗ ngẫu nhiên hai khách (ô đỏ, vòng đỏ trên bản đồ). Lần này ${m.length}/${kids.length} con bị đột biến` +
+          (m.length ? `: ${m.map(k => `${k.n} ${k.TOC < k.before.TOC - 1e-9 ? 'rẻ hơn' : k.TOC > k.before.TOC + 1e-9 ? 'đắt hơn' : 'giữ nguyên chi phí'}`).join(', ')}. Đột biến có thể tốt hoặc xấu; phương án xấu sẽ bị bỏ ở bước sau.` : '.') + ` (Đề tài dùng tỉ lệ nhỏ, 5%, vì quần thể có tới 100 phương án; ở đây quần thể chỉ có 6 nên cần đột biến nhiều hơn.)`;
+        cards = kids.map(k => k.sw ? card(k, { hi: new Set(k.sw), chip: kk => (k.sw.includes(kk) ? 'hot' : ''), foot: `đổi chỗ K${k.sw[0]} ↔ K${k.sw[1]}: ${usd(k.before.TOC)} → ${usd(k.TOC)}` }) : card(k, { foot: 'không đột biến' })).join('');
+      } else {
+        const nd = merged.filter(s => s.dup && !s.keep).length;
+        msg = `<strong>Bước 6. Giữ lại phương án tốt.</strong> Gộp ${N} phương án cũ với ${kids.length} con thành ${merged.length}, xếp từ rẻ đến đắt, giữ ${N} phương án rẻ nhất cho thế hệ sau, bỏ phần còn lại. Phương án tốt nhất không bao giờ bị mất.` +
+          (nd ? ` ${nd} phương án có lộ trình trùng hệt một phương án rẻ hơn nên bị bỏ, để quần thể không toàn bản sao.` : '');
+        cards = merged.map(s => card(s, { cls: s.keep ? (s.TOC <= merged[0].TOC + 1e-9 ? 'best' : '') : 'out', tag: s.keep ? tag('giữ lại', 'g') : tag(s.dup ? 'trùng, bỏ' : 'bỏ', 'x'), foot: kids.includes(s) ? 'con mới' : 'phương án cũ' })).join('');
+      }
+      $(el, '#ga-msg').innerHTML = msg;
+      $(el, '#ga-extra').innerHTML = extra;
+      $(el, '#ga-cards').innerHTML = cards;
+      const hs = $(el, '#ga-hist');
+      $(el, '#ga-hint').hidden = gen > 0; hs.style.display = gen > 0 ? '' : 'none';
+      if (gen > 0) U.lines(hs, [{ data: [[0, o.TOC], [gen, o.TOC]], color: '#e8452c', dash: '5 4', w: 1.4 }, { data: hist.map(h => [h[0], h[2]]), color: '#4fc1c6' }, { data: hist.map(h => [h[0], h[1]]), color: '#f7e463' }], { ratio: 0.26, minH: 170, xlab: 'Thế hệ', ylab: 'Chi phí (USD)', yfmt: v => fmt(v, 0) });
+    };
+    $(el, '#ga-next').addEventListener('click', () => { step(); draw(); });
+    $(el, '#ga-gen').addEventListener('click', () => { oneGen(); draw(); });
+    $(el, '#ga-20').addEventListener('click', () => { for (let i = 0; i < 20; i++) oneGen(); draw(); });
+    $(el, '#ga-reset').addEventListener('click', () => { seed++; reset(); draw(); });
+    $(el, '#ga-mp').addEventListener('input', () => { $(el, '#ga-mpv').textContent = Math.round(+$(el, '#ga-mp').value * 100) + '%'; });
+    reset(); draw();
+    U.onResize($(el, '#ga-hist'), draw);
   };
 
   /* =====================================================================
@@ -243,112 +337,6 @@
     perm([1, 2, 3, 4, 5, 6], 0);
     OPT6 = best;
     return best;
-  };
-  DEMOS.vongdoi = el => {
-    const N = 6, MP = 0.3, PH = ['1. Đánh giá', '2. Chọn lọc', '3. Lai ghép PMX', '4. Đột biến', '5. Đánh giá con', '6. Thay thế'];
-    let rnd, pop, gen, ph, pairs, kids, merged, cnt, sel, seed = 8, hist;
-    const ev = c => Object.assign(V.evaluate(E, K(c)), { c });
-    const reset = () => {
-      rnd = V.rng(seed); gen = 0; ph = 0; cnt = 0; pairs = kids = merged = null; sel = null;
-      pop = Array.from({ length: N }, () => Object.assign(ev(rnd.shuffle([1, 2, 3, 4, 5, 6])), { n: nameOf(cnt++) }));
-      hist = [Math.min(...pop.map(s => s.TOC))];
-    };
-    el.innerHTML = head('Một thế hệ của GA trên ví dụ 6 khách', 'N = 6 cá thể · ở đây đặt xác suất đột biến 0.3 cho dễ thấy (bài báo dùng 0.05)') +
-      `<div id="vd2-ph"></div>
-       <div class="ctl"><button class="pri" id="vd2-next">Bước tiếp</button><button id="vd2-gen">Chạy 1 thế hệ</button><button id="vd2-10">Chạy 10 thế hệ</button><button id="vd2-reset">Quần thể mới</button></div>
-       <p class="out say" id="vd2-msg" aria-live="polite"></p>
-       <div class="readout" id="vd2-out"></div>
-       <div class="grid2"><div class="tbl"><table class="ind" id="vd2-tab"></table></div>
-       <div><svg class="viz" id="vd2-map" role="img" aria-label="Tuyến xe của cá thể đang chọn"></svg><div id="vd2-rt" class="mut" style="font-size:14px;margin-top:6px"></div></div></div>`;
-    const step = () => {
-      if (ph === 0) {
-        const fit = V.GA.fitness(pop);
-        pop.forEach((s, i) => { s.fit = fit[i]; });
-        const tour = () => { const [i, j] = rnd.sample2(N); const w = fit[i] > fit[j] || (fit[i] === fit[j] && rnd() < 0.5) ? i : j; return { w, l: w === i ? j : i }; };
-        pairs = Array.from({ length: N / 2 }, () => [tour(), tour()]);
-        ph = 1;
-      } else if (ph === 1) {
-        kids = [];
-        for (const [a, b] of pairs) {
-          const A = pop[a.w], B = pop[b.w];
-          let [x, y] = rnd.sample2(6); if (x > y) [x, y] = [y, x];
-          kids.push({ c: V.GA.pmx(B.c, A.c, x, y).child, seg: [x, y], from: [A.n, B.n], n: nameOf(cnt++) });
-          kids.push({ c: V.GA.pmx(A.c, B.c, x, y).child, seg: [x, y], from: [B.n, A.n], n: nameOf(cnt++) });
-        }
-        ph = 2;
-      } else if (ph === 2) {
-        kids.forEach(k => { k.sw = null; if (rnd() < MP) { const [i, j] = rnd.sample2(6); k.before = k.c.slice(); k.c = V.GA.swapMutate(k.c, i, j); k.sw = [i, j]; } });
-        ph = 3;
-      } else if (ph === 3) {
-        kids = kids.map(k => Object.assign(ev(k.c), { n: k.n, from: k.from, sw: k.sw, seg: k.seg, kid: true }));
-        ph = 4;
-      } else if (ph === 4) {
-        merged = pop.concat(kids).map(s => Object.assign(s, { keep: false }));
-        V.GA.envSelect(merged.slice(), N).forEach(s => { s.keep = true; });
-        ph = 5;
-      } else {
-        pop = merged.filter(s => s.keep).map(s => ({ c: s.c, n: s.n, routes: s.routes, TOC: s.TOC, NV: s.NV, chrom: s.chrom }));
-        gen++; ph = 0; pairs = kids = merged = null;
-        hist.push(Math.min(...pop.map(s => s.TOC)));
-      }
-    };
-    const oneGen = () => { do step(); while (ph !== 0); };
-    const draw = () => {
-      $(el, '#vd2-ph').innerHTML = phaseBar(PH, ph) + `<div class="mut" style="font-size:14px">Thế hệ <b style="color:#fff">${gen}</b> · bấm một dòng để xem tuyến của cá thể đó</div>`;
-      const best = Math.min(...pop.map(s => s.TOC)), o = opt6();
-      $(el, '#vd2-out').innerHTML = `<div><b>${fmt(best, 2)}</b><span>TOC' tốt nhất trong quần thể</span></div><div><b>${fmt(pop.reduce((s, x) => s + x.TOC, 0) / N, 2)}</b><span>TOC' trung bình</span></div><div><b>${fmt(o.TOC, 2)}</b><span>tốt nhất có thể (thử hết 720 hoán vị)</span></div>`;
-      const th = '<thead><tr><th>Cá thể</th><th>Nhiễm sắc thể · ghi chú</th><th class="n">Xe</th><th class="n">TOC\'</th></tr></thead>';
-      const genes = (s, mode) => `<span class="chrom" style="margin:0;flex-wrap:nowrap">${s.c.map((k, i) => geneSm(k, (mode === 'seg' && i >= s.seg[0] && i <= s.seg[1] ? 'seg' : '') + (mode === 'sw' && s.sw && s.sw.includes(i) ? ' hot' : ''))).join('')}</span>`;
-      const row = (s, note, opt) => `<tr class="${opt && opt.hl ? 'hl' : ''} ${sel === s ? 'pick' : ''}" data-n="${s.n}" tabindex="0"><td><b>${s.n}</b></td><td>${genes(s, opt && opt.mode)}${note ? `<small class="note-l">${note}</small>` : ''}</td><td class="n">${s.NV != null ? s.NV : '?'}</td><td class="n">${s.TOC != null ? fmt(s.TOC, 0) : '?'}</td></tr>`;
-      let list = pop, msg;
-      const tab = $(el, '#vd2-tab');
-      if (ph === 0) {
-        msg = `<strong>Đánh giá.</strong> Mỗi nhiễm sắc thể được giải mã thành các tuyến, rồi tính TOC' và số xe. Đây là "điểm" của từng cá thể; các bước sau dùng điểm này để quyết định ai được sinh con.`;
-        tab.innerHTML = th + '<tbody>' + pop.map(s => row(s, s.TOC <= best + 1e-9 ? 'tốt nhất' : '', { hl: s.TOC <= best + 1e-9 })).join('') + '</tbody>';
-      } else if (ph === 1) {
-        msg = `<strong>Chọn lọc.</strong> Tính độ thích nghi gộp $fit = 1/(TOC/TOC_{max} + NV/NV_{max})$ rồi tổ chức giải đấu: bốc 2 cá thể, ai có $fit$ lớn hơn (tốt hơn) được làm cha mẹ. Có ${N / 2} cặp cha mẹ.`;
-        tab.innerHTML = '<thead><tr><th>Cặp</th><th>Cha (thắng – thua)</th><th>Mẹ (thắng – thua)</th></tr></thead><tbody>' +
-          pairs.map(([a, b], k) => `<tr><td>${k + 1}</td><td><b>${pop[a.w].n}</b> – ${pop[a.l].n}</td><td><b>${pop[b.w].n}</b> – ${pop[b.l].n}</td></tr>`).join('') + '</tbody>';
-        list = null;
-      } else if (ph === 2) {
-        msg = `<strong>Lai ghép PMX.</strong> Mỗi cặp sinh hai con. Con nhận nguyên đoạn giữa (viền vàng) của một bên, các vị trí còn lại lấy từ bên kia; gen nào trùng thì đổi theo bảng ánh xạ. Mọi con đều là hoán vị hợp lệ. Chưa đánh giá nên TOC' còn để "?".`;
-        tab.innerHTML = th + '<tbody>' + kids.map(s => row(s, 'con của ' + s.from.join(' × '), { mode: 'seg' })).join('') + '</tbody>';
-        list = kids;
-      } else if (ph === 3) {
-        const m = kids.filter(k => k.sw).length;
-        msg = `<strong>Đột biến hoán đổi.</strong> Mỗi con có xác suất 0.3 bị đổi chỗ hai gen ngẫu nhiên (ô vàng). Lần này ${m}/${kids.length} con bị đột biến.`;
-        tab.innerHTML = th + '<tbody>' + kids.map(s => row(s, s.sw ? `đổi vị trí ${s.sw[0] + 1} và ${s.sw[1] + 1}` : 'không đổi', { mode: 'sw' })).join('') + '</tbody>';
-        list = kids;
-      } else if (ph === 4) {
-        const bk = Math.min(...kids.map(k => k.TOC));
-        msg = `<strong>Đánh giá con.</strong> Giải mã và tính chi phí cho ${kids.length} con. Con tốt nhất có TOC' ${fmt(bk, 2)} USD, ${bk < best - 1e-9 ? 'tốt hơn' : 'chưa tốt hơn'} cá thể tốt nhất của cha mẹ (${fmt(best, 2)} USD).`;
-        tab.innerHTML = th + '<tbody>' + kids.map(s => row(s, 'con của ' + s.from.join(' × '), { hl: s.TOC < best - 1e-9 })).join('') + '</tbody>';
-        list = kids;
-      } else {
-        msg = `<strong>Thay thế (chọn lọc ưu tú của NSGA-II).</strong> Gộp ${N} cha mẹ và ${N} con thành ${2 * N} cá thể, xếp tầng Pareto theo TOC' và số xe, giữ lại ${N} cá thể tốt nhất (tô vàng). Cá thể tốt không bao giờ bị mất.`;
-        tab.innerHTML = th + '<tbody>' + merged.slice().sort((a, b) => a.rank - b.rank || a.TOC - b.TOC).map(s => row(s, `tầng ${s.rank} · ${s.keep ? 'giữ' : 'loại'}${s.kid ? ' (con)' : ''}`, { hl: s.keep })).join('') + '</tbody>';
-        list = merged;
-      }
-      if (gen > 0 && ph === 0) msg += ` Sau ${gen} thế hệ, TOC' tốt nhất đi từ ${fmt(hist[0], 2)} xuống ${fmt(best, 2)} USD${best <= o.TOC + 1e-6 ? ', <strong style="color:#f7e463">bằng đúng lời giải tốt nhất có thể</strong>' : ''}.`;
-      $(el, '#vd2-msg').innerHTML = msg;
-      if (window.APP) APP.math($(el, '#vd2-msg'));
-      const pool = list && list.some(s => s.TOC != null) ? list : pop;
-      if (!sel || !pool.includes(sel)) sel = pool.filter(s => s.TOC != null).sort((a, b) => a.TOC - b.TOC)[0] || null;
-      tab.querySelectorAll('tr[data-n]').forEach(tr => {
-        const pick = () => { const s = pool.find(x => x.n === tr.dataset.n); if (s && s.routes) { sel = s; draw(); } };
-        tr.addEventListener('click', pick);
-        tr.addEventListener('keydown', e => { if (e.key === 'Enter') pick(); });
-      });
-      const routes = sel && sel.routes ? sel.routes : [];
-      U.map($(el, '#vd2-map'), E, routes, { labels: true, arrows: true, ratio: 0.62 });
-      $(el, '#vd2-rt').innerHTML = sel && sel.routes ? `<b style="color:#fff">${sel.n}</b>: ` + sel.routes.map((r, i) => `<span style="color:${U.COLORS[i]}">Xe ${i + 1}</span> ${routeTxt(r)}`).join(' · ') : 'Con chưa được đánh giá.';
-    };
-    $(el, '#vd2-next').addEventListener('click', () => { step(); draw(); });
-    $(el, '#vd2-gen').addEventListener('click', () => { oneGen(); draw(); });
-    $(el, '#vd2-10').addEventListener('click', () => { for (let i = 0; i < 10; i++) oneGen(); draw(); });
-    $(el, '#vd2-reset').addEventListener('click', () => { seed++; reset(); draw(); });
-    reset(); draw();
-    U.onResize($(el, '#vd2-map'), draw);
   };
 
   /* =====================================================================

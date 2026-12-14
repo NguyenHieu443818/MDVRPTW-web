@@ -185,13 +185,7 @@ nav a{padding:8px 9px;font-size:14.5px}
   nav{order:2;flex:1 1 100%}
   .page [id]{scroll-margin-top:118px}
 }
-/* học theo ngày */
-.lh-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin:8px 0}
-.lh-grid label{display:grid;gap:4px;color:var(--mut);font-size:14px}
-.lh-wd button{min-width:50px;padding:8px 10px}
-.ck{display:flex;gap:10px;align-items:center;margin:6px 0}
-.lh-hint{font-size:15px;margin:6px 0}
-.lh-hint button{min-height:36px;padding:4px 12px;margin-left:6px}
+/* học theo buổi */
 .lh-parts{display:grid;gap:6px;font-size:14px;margin:6px 0 4px;max-width:820px}
 .lh-pr{display:grid;grid-template-columns:330px 1fr 44px;gap:4px 14px;align-items:center}.lh-pr span:last-child{text-align:right}
 .lh-bar{display:block;height:8px;background:#08102c;border-radius:4px;overflow:hidden}.lh-bar i{display:block;height:100%;background:var(--teal)}
@@ -199,8 +193,11 @@ nav a{padding:8px 9px;font-size:14.5px}
 .lh-dp{flex:none;display:grid;justify-items:center;min-width:58px;padding:6px 8px;font-size:12px;line-height:1.35;border:1px solid var(--line);border-radius:10px;background:var(--bg2);color:var(--ink);text-decoration:none}
 .lh-dp:hover{border-color:var(--teal);color:#fff}
 .lh-dp b{font:800 15px var(--disp)}
-.lh-dp i{display:block;width:100%;height:4px;border-radius:2px;margin-top:4px;background:linear-gradient(90deg,var(--teal) calc(var(--f)*100%),#08102c 0)}
 .lh-dp.today{border-color:var(--yel)}
+.lh-dp.ok{background:rgba(79,193,198,.14)}.lh-dp.ok b{color:var(--teal)}
+.lh-sep{flex:none;width:1px;background:var(--line);margin:4px 6px}
+.lh-day.ok>summary{color:var(--mut)}
+.lh-card.done{border-color:rgba(79,193,198,.35)}
 .lh-card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
 .lh-card.rv{border-color:rgba(232,69,44,.55)}
 .lh-card h3{margin:.35em 0 .45em;color:#fff}
@@ -216,8 +213,6 @@ nav a{padding:8px 9px;font-size:14.5px}
 .lh-q summary{font-weight:600;font-size:15px;min-height:0;padding:8px 0}
 .lh-do{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 .lh-do label{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mut)}
-.lh-do input{width:84px}
 .lh-day>summary small{font-weight:400}
-.lh-donebox table button{min-height:34px;padding:3px 10px;font-size:13px}
 #lh-back{position:fixed;right:16px;bottom:16px;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.5)}
 @media(max-width:600px){.lh-steps li{grid-template-columns:1fr auto;gap:4px 10px}.lh-steps li .kind{grid-column:1/-1}.lh-pr{grid-template-columns:1fr auto}.lh-pr .lh-bar{grid-row:2;grid-column:1/-1}}

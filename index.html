@@ -21,7 +21,7 @@
       Lộ trình đa kho
     </a>
     <nav aria-label="Các phần">
-      <a href="#hoc-theo-ngay">Học theo ngày</a>
+      <a href="#hoc-theo-ngay">Học theo buổi</a>
       <a href="#chuong-1">1. Cơ sở</a>
       <a href="#chuong-2-bai-toan">2.1 Mô hình</a>
       <a href="#chuong-2-ga">2.2 Thuật toán GA</a>
@@ -47,7 +47,7 @@
         <h1>Lập lộ trình giao – nhận hàng cho mạng lưới đa kho</h1>
         <p class="lead">Học kiến thức của đề tài bằng cách nhìn thuật toán làm việc: bản đồ bên cạnh là <strong>Bài toán 1</strong> (43 khách, 1 kho giao, 1 kho thu gom). Thuật toán di truyền đang chạy ngay trong trình duyệt của bạn, mỗi thế hệ vẽ lại các tuyến xe.</p>
         <div class="ctl">
-          <a class="btn pri" href="#hoc-theo-ngay">Bắt đầu học theo ngày</a>
+          <a class="btn pri" href="#hoc-theo-ngay">Bắt đầu học theo buổi</a>
           <a class="btn" href="#phong-thi-nghiem">Mở phòng thí nghiệm</a>
         </div>
         <div class="hero-meta" id="hero-meta"></div>
@@ -73,14 +73,14 @@
     <div class="wrap">
       <h2 style="margin-top:0">Lộ trình học theo bố cục đề cương</h2>
       <div class="path">
-        <a href="#hoc-theo-ngay"><em>≈ 15 giờ</em><small class="mut">Bắt đầu ở đây</small><b>Học theo ngày</b><span>29 bài nhỏ xếp thành từng buổi theo thời gian rảnh của bạn; tự ôn lại bài chưa chắc.</span></a>
+        <a href="#hoc-theo-ngay"><em>14 buổi · ≈ 15 giờ</em><small class="mut">Bắt đầu ở đây</small><b>Học theo buổi</b><span>25 bài nhỏ xếp sẵn thành 14 buổi, mỗi buổi khoảng 1 giờ; đánh dấu bài chưa chắc để ôn lại.</span></a>
         <a href="#chuong-1"><em>≈ 45 phút</em><small class="mut">Chương 1</small><b>Kiến thức cơ sở</b><span>Bài toán định tuyến xe, ví dụ 6 khách tính tay, các phương pháp tối ưu, biên Pareto, công cụ.</span></a>
         <a href="#chuong-2-bai-toan"><em>≈ 40 phút</em><small class="mut">Chương 2 · Mục 2.1</small><b>Mô hình bài toán</b><span>Ký hiệu, hai hàm mục tiêu, 20 ràng buộc chia 5 nhóm, cách tính chi phí.</span></a>
         <a href="#chuong-2-ga"><em>≈ 90 phút</em><small class="mut">Chương 2 · Mục 2.2</small><b>Thuật toán di truyền</b><span>Mã hoá, giải mã, chọn lọc, PMX, đột biến, NSGA-II, tìm kiếm cục bộ, AP, quét góc cực.</span></a>
         <a href="#chuong-3"><em>≈ 40 phút</em><small class="mut">Chương 3</small><b>Dữ liệu, thực nghiệm, hệ thống</b><span>30 bài toán, kết quả 8 thuật toán, kiến trúc hệ thống hỗ trợ lập lộ trình.</span></a>
         <a href="#ke-hoach"><em>13 tuần</em><small class="mut">Việc cần làm</small><b>Kế hoạch thực hiện</b><span>Từng tuần làm gì, đọc gì, code gì, viết mục nào; đánh dấu tiến độ.</span></a>
       </div>
-      <div class="note key" style="margin-top:22px"><p><strong>Cách học hiệu quả:</strong> mỗi ngày học một buổi theo <a href="#hoc-theo-ngay">lịch học theo ngày</a>: đọc một mục, bấm thử minh hoạ ngay bên dưới, tự làm lại trên giấy, rồi tự kiểm tra. Bài nào chưa chắc thì đánh dấu để được ôn lại. Mọi minh hoạ đều chạy cùng một mô hình chi phí với mã Python của đề tài; mô hình JavaScript đã được đối chiếu và khớp 240/240 lời giải thực nghiệm.</p></div>
+      <div class="note key" style="margin-top:22px"><p><strong>Cách học hiệu quả:</strong> học lần lượt từng buổi ở trang <a href="#hoc-theo-ngay">Học theo buổi</a>: đọc một mục, bấm thử minh hoạ ngay bên dưới, tự làm lại trên giấy, rồi tự kiểm tra. Bài nào chưa chắc thì đánh dấu để được ôn lại. Mọi minh hoạ đều chạy cùng một mô hình chi phí với mã Python của đề tài; mô hình JavaScript đã được đối chiếu và khớp 240/240 lời giải thực nghiệm.</p></div>
     </div>
   </div>
 </section>
@@ -623,14 +623,13 @@
 </section>
 
 <!-- ======================= HỌC THEO NGÀY ======================= -->
-<section class="page" id="hoc-theo-ngay" data-title="Học theo ngày">
+<section class="page" id="hoc-theo-ngay" data-title="Học theo buổi">
   <div class="wrap">
     <div class="band" style="padding-bottom:6px">
-      <div class="kicker">Lịch học tự điều chỉnh</div>
-      <h1>Học theo ngày</h1>
-      <p class="lead">Kiến thức được chia thành các bài nhỏ, mỗi bài có mục tiêu, thời gian ước lượng và các bước: đọc, bấm thử minh hoạ, tự làm trên giấy, tự kiểm tra. Chọn số phút mỗi ngày và những ngày rảnh, trang tự xếp thành từng buổi học. Học xong một bài, đánh dấu <em>hiểu rõ</em> hoặc <em>chưa chắc</em>: bài chưa chắc được xếp ôn lại ở buổi sau. Nghỉ một hôm thì lịch tự dời, không bị dồn bài.</p>
+      <div class="kicker">Lộ trình học từng bước</div>
+      <h1>Học theo buổi</h1>
+      <p class="lead">Kiến thức được chia thành 25 bài nhỏ, xếp sẵn thành 14 buổi, mỗi buổi khoảng 1 giờ. Mỗi bài có mục tiêu và các bước: đọc, bấm thử minh hoạ, tự làm trên giấy, tự kiểm tra. Học xong một bài, đánh dấu <em>hiểu rõ</em> hoặc <em>chưa chắc</em>; bài chưa chắc được gom vào khung "Cần ôn lại" để ôn đầu buổi sau.</p>
     </div>
-    <div class="demo lh-set" id="lh-set"></div>
     <div id="lh-sum"></div>
     <div id="lh-main"></div>
   </div>
@@ -642,7 +641,7 @@
     <div class="band" style="padding-bottom:10px">
       <div class="kicker">Theo mục 7 của đề cương</div>
       <h1>Kế hoạch 13 tuần và việc cần làm</h1>
-      <p class="lead">Mỗi giai đoạn liệt kê việc cụ thể: đọc gì, tự làm ví dụ nào, cài đặt hàm nào, viết mục nào của báo cáo và sản phẩm cần có cuối giai đoạn. Đánh dấu để theo dõi tiến độ (lưu trên trình duyệt này). Phần tìm hiểu kiến thức (tuần 2–6) có thể học theo từng buổi ở trang <a href="#hoc-theo-ngay">Học theo ngày</a>.</p>
+      <p class="lead">Mỗi giai đoạn liệt kê việc cụ thể: đọc gì, tự làm ví dụ nào, cài đặt hàm nào, viết mục nào của báo cáo và sản phẩm cần có cuối giai đoạn. Đánh dấu để theo dõi tiến độ (lưu trên trình duyệt này). Phần tìm hiểu kiến thức (tuần 2–6) có thể học theo 14 buổi ở trang <a href="#hoc-theo-ngay">Học theo buổi</a>.</p>
       <div class="readout" id="plan-total"></div>
       <div class="ctl"><button id="plan-reset">Xoá toàn bộ đánh dấu</button></div>
     </div>

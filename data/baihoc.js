@@ -1,4 +1,4 @@
-/* Bài học để học theo ngày. Thời gian (phút) là ước lượng cho người mới, gồm đọc, bấm thử, tự làm và tự kiểm tra.
+/* Bài học, chia thành các buổi ở DATA.buoi (cuối file). Thời gian (phút) là ước lượng cho người mới, gồm đọc, bấm thử, tự làm và tự kiểm tra.
    id cố định (lưu tiến độ trong localStorage): đổi thứ tự được, đừng đổi id.
    s: các bước; k = doc (đọc) | demo (bấm thử) | tay (tự làm trên giấy) | ma (đọc mã) | kt (tự kiểm tra) | quiz (trắc nghiệm, q = chương).
    hoi: câu hỏi tự kiểm tra, là phần đầu câu hỏi trong DATA.faq (bấm để xem đáp án).
@@ -211,4 +211,26 @@ DATA.baihoc = [
         { k: 'ma', t: 'main.py: run_experiment, parse_arguments', m: 10 },
         { k: 'tay', t: 'Chạy main.py trên Bài toán 1, rồi kiểm tra file .sol sinh ra', m: 15 }],
     hoi: ['Kiểm tra lời giải độc lập'] },
+];
+
+/* Các buổi học cố định: mỗi buổi 1–2 bài liền nhau (khoảng 40–80 phút), không vượt ranh giới chương. */
+DATA.buoi = [
+  { t: 'Làm quen bài toán', ids: ['a1', 'a2'] },
+  { t: 'Ví dụ 6 khách và các phương pháp tối ưu', ids: ['a3', 'a4'] },
+  { t: 'Biên Pareto và ôn tập Chương 1', ids: ['a5', 'a6'] },
+  { t: 'Ký hiệu và hàm mục tiêu', ids: ['b1', 'b2'] },
+  { t: 'Ràng buộc, mô hình thời gian, ôn tập Mục 2.1', ids: ['b3', 'b4'] },
+  { t: 'Khung GA, mã hoá và giải mã', ids: ['c1', 'c2'] },
+  { t: 'Chọn lọc và lai ghép PMX', ids: ['c3', 'c4'] },
+  { t: 'Đột biến và NSGA-II', ids: ['c5', 'c6'] },
+  { t: 'Tìm kiếm cục bộ và phân cụm AP', ids: ['c7', 'c8'] },
+  { t: 'Các kỹ thuật cải tiến của đề tài', ids: ['c9'] },
+  { t: 'Ghép lại thuật toán, ôn tập Mục 2.2', ids: ['c10'] },
+  { t: 'Dữ liệu và kết quả thực nghiệm', ids: ['d1', 'd2'] },
+  { t: 'Hệ thống và phòng thí nghiệm', ids: ['d3', 'd4'] },
+  { t: 'Tổng ôn, chuẩn bị bảo vệ', ids: ['d5'] },
+  { t: 'Đọc mã: dữ liệu, thời gian, chi phí', ids: ['e1'], opt: 1 },
+  { t: 'Đọc mã: giải mã, xếp tầng', ids: ['e2'], opt: 1 },
+  { t: 'Đọc mã: thuật toán gốc và đề xuất', ids: ['e3'], opt: 1 },
+  { t: 'Đọc mã: kiểm tra lời giải, chạy thực nghiệm', ids: ['e4'], opt: 1 },
 ];

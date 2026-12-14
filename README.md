@@ -6,7 +6,7 @@ Trang web tĩnh để học kiến thức của khoá luận "Nghiên cứu và 
 
 | Trang | Nội dung |
 |---|---|
-| Học theo ngày | 25 bài nhỏ (thêm 4 bài đọc mã tuỳ chọn) xếp thành từng buổi theo số phút mỗi ngày, ngày rảnh và tốc độ tiếp thu; bài "chưa chắc" được xếp ôn lại; tải lịch về điện thoại (.ics) |
+| Học theo buổi | 25 bài nhỏ xếp sẵn thành 14 buổi khoảng 1 giờ (thêm 4 buổi đọc mã tuỳ chọn); đánh dấu hiểu rõ / chưa chắc, bài chưa chắc được gom để ôn lại |
 | Chương 1 | VRP và các biến thể, ba dạng tuyến, ví dụ 6 khách tính tay, phương pháp tối ưu, biên Pareto, công cụ |
 | Mục 2.1 | Ký hiệu, hàm mục tiêu TOC/NV, 20 ràng buộc, mô hình thời gian |
 | Mục 2.2 | GA từng bước (mã hoá, giải mã, chọn lọc, PMX, đột biến), NSGA-II, tìm kiếm cục bộ, phân cụm AP, phân cụm hai tầng, khởi tạo góc cực |
@@ -40,7 +40,7 @@ js/ui.js            vẽ bản đồ, trục, đường
 js/demos.js         các minh hoạ trong chương
 js/lab.js           phòng thí nghiệm và hình chính ở trang chủ
 js/hoidap.js        tìm kiếm hỏi đáp, trắc nghiệm, kế hoạch
-js/lichhoc.js       học theo ngày: xếp buổi, ôn lại, gợi ý tốc độ, xuất .ics
+js/lichhoc.js       học theo buổi: hiển thị các buổi, đánh dấu tiến độ, danh sách cần ôn
 js/app.js           định tuyến, khởi tạo minh hoạ, KaTeX
 data/*.js           dữ liệu (instances.js, results.js sinh bằng tools/build_data.py; còn lại viết tay)
 tools/              sinh dữ liệu và kiểm tra
@@ -49,7 +49,7 @@ tools/              sinh dữ liệu và kiểm tra
 ## Sửa nội dung
 
 - Hỏi đáp và trắc nghiệm: `data/hoidap.js` (trường `c` là chương, `l` là liên kết tới mục, `k` là từ khoá tìm kiếm).
-- Bài học theo ngày: `data/baihoc.js` (mỗi bài có thời gian ước lượng `m` bằng tổng thời gian các bước; `hoi` là phần đầu câu hỏi trong hỏi đáp; giữ nguyên `id`).
+- Bài học và buổi học: `data/baihoc.js` (mỗi bài có thời gian ước lượng `m` bằng tổng thời gian các bước; `hoi` là phần đầu câu hỏi trong hỏi đáp; giữ nguyên `id`; cách chia buổi ở `DATA.buoi` cuối file).
 - Kế hoạch 13 tuần: `data/kehoach.js` (giữ nguyên `id` của việc đã có để không mất đánh dấu của người dùng).
 - Nội dung chương: `index.html`.
 

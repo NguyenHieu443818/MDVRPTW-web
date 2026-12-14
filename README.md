@@ -1,5 +1,7 @@
 # Lộ trình giao – nhận đa kho: trang học kiến thức khoá luận
 
+Xem trang: **https://nguyenhieu443818.github.io/MDVRPTW-web/**
+
 Trang web tĩnh để học kiến thức của khoá luận "Nghiên cứu và ứng dụng trí tuệ nhân tạo xây dựng hệ thống hỗ trợ lập lộ trình giao – nhận hàng cho mạng lưới đa kho". Nội dung bám theo bố cục đề cương:
 
 | Trang | Nội dung |
@@ -69,9 +71,9 @@ Lần đầu:
 brew install gh
 gh auth login                                   # đăng nhập GitHub
 gh repo create MDVRPTW-web --public --source . --push
-gh api repos/{owner}/MDVRPTW-web/pages -X POST -f "source[branch]=main" -f "source[path]=/"
+gh api repos/NguyenHieu443818/MDVRPTW-web/pages -X POST -f "source[branch]=main" -f "source[path]=/"
 ```
 
-Sau vài phút trang có ở `https://<tên-tài-khoản>.github.io/MDVRPTW-web/`. GitHub Pages miễn phí yêu cầu repo công khai.
+Sau vài phút trang có ở `https://nguyenhieu443818.github.io/MDVRPTW-web/`. GitHub Pages miễn phí yêu cầu repo công khai.
 
 Cập nhật về sau: sửa file, rồi `git commit` và `git push`; GitHub Pages tự đăng lại.

@@ -6,14 +6,14 @@ Trang web tĩnh để học kiến thức của khoá luận "Nghiên cứu và 
 
 | Trang | Nội dung |
 |---|---|
-| Học theo buổi | 25 bài nhỏ xếp sẵn thành 14 buổi khoảng 1 giờ (thêm 4 buổi đọc mã tuỳ chọn); đánh dấu hiểu rõ / chưa chắc, bài chưa chắc được gom để ôn lại |
-| Chương 1 | VRP và các biến thể, ba dạng tuyến, ví dụ 6 khách tính tay, phương pháp tối ưu, biên Pareto, công cụ |
-| Mục 2.1 | Ký hiệu, hàm mục tiêu TOC/NV, 20 ràng buộc, mô hình thời gian |
-| Mục 2.2 | GA từng bước (mã hoá, giải mã, chọn lọc, PMX, đột biến), NSGA-II, tìm kiếm cục bộ, phân cụm AP, phân cụm hai tầng, khởi tạo góc cực |
-| Chương 3 | 30 bài toán, kết quả 8 thuật toán, kiểm định Wilcoxon, kiến trúc hệ thống |
+| Học theo buổi | 26 bài nhỏ xếp sẵn thành 16 buổi khoảng 1 giờ, bắt đầu từ khái niệm nền cho người mới (thêm 4 buổi đọc mã tuỳ chọn); đánh dấu hiểu rõ / chưa chắc, bài chưa chắc được gom để ôn lại |
+| Chương 1 | Khái niệm nền và cách đọc ký hiệu, VRP và tự lập tuyến, so sánh ba nhóm phương pháp tối ưu, biên Pareto, công cụ |
+| Mục 2.1 | Mô tả bài toán: hai loại kho, ba dạng tuyến, ví dụ 6 khách tính tay; ký hiệu, hàm mục tiêu TOC/NV, 20 ràng buộc kèm trò chơi tìm lỗi, mô hình thời gian |
+| Mục 2.2 | GA trên bài toán đồ chơi, các thành phần (mã hoá, giải mã, chọn lọc, PMX, đột biến), một thế hệ hoàn chỉnh trên ví dụ 6 khách, NSGA-II, tìm kiếm cục bộ, phân cụm AP, phân cụm hai tầng, khởi tạo góc cực |
+| Chương 3 | 30 bài toán, kết quả 8 thuật toán, kiểm định Wilcoxon từng bước, kiến trúc hệ thống và bản chạy thử 6 khối |
 | Phòng thí nghiệm | Chạy NSGA-II thật trong trình duyệt trên ví dụ 6 khách hoặc 30 bài toán |
 | Kế hoạch | 13 tuần theo đề cương, đánh dấu tiến độ (lưu trên trình duyệt) |
-| Hỏi đáp | 98 câu hỏi tìm được không dấu, 31 câu trắc nghiệm |
+| Hỏi đáp | 104 câu hỏi tìm được không dấu, 35 câu trắc nghiệm |
 
 Mọi minh hoạ chạy trên cùng mô hình chi phí với mã Python của đề tài. Mô hình JavaScript đã được đối chiếu với 240 lời giải thực nghiệm (khớp 240/240, sai lệch lớn nhất 0.005 USD).
 
@@ -38,6 +38,7 @@ js/ap.js            phân cụm Affinity Propagation, độ đo 3D và STD-AP, h
 js/ga.js            NSGA-II: PMX, đột biến, xếp tầng, khoảng cách đám đông, phá – sửa
 js/ui.js            vẽ bản đồ, trục, đường
 js/demos.js         các minh hoạ trong chương
+js/demos2.js        minh hoạ cho người mới: GA đồ chơi, một thế hệ GA, tự lập tuyến, tìm lỗi ràng buộc, Wilcoxon, hệ thống
 js/lab.js           phòng thí nghiệm và hình chính ở trang chủ
 js/hoidap.js        tìm kiếm hỏi đáp, trắc nghiệm, kế hoạch
 js/lichhoc.js       học theo buổi: hiển thị các buổi, đánh dấu tiến độ, danh sách cần ôn

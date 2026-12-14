@@ -23,9 +23,9 @@
     <nav aria-label="Các phần">
       <a href="#hoc-theo-ngay">Học theo buổi</a>
       <a href="#chuong-1">1. Cơ sở</a>
-      <a href="#chuong-2-bai-toan">2.1 Mô hình</a>
-      <a href="#chuong-2-ga">2.2 Thuật toán GA</a>
-      <a href="#chuong-3">3. Thực nghiệm</a>
+      <a href="#chuong-2-bai-toan">2.1 Mô tả bài toán</a>
+      <a href="#chuong-2-ga">2.2 Thuật toán di truyền</a>
+      <a href="#chuong-3">3. Ứng dụng</a>
       <a href="#phong-thi-nghiem">Thí nghiệm</a>
       <a href="#ke-hoach">Kế hoạch</a>
       <a href="#hoi-dap">Hỏi đáp</a>
@@ -73,11 +73,11 @@
     <div class="wrap">
       <h2 style="margin-top:0">Lộ trình học theo bố cục đề cương</h2>
       <div class="path">
-        <a href="#hoc-theo-ngay"><em>14 buổi · ≈ 15 giờ</em><small class="mut">Bắt đầu ở đây</small><b>Học theo buổi</b><span>25 bài nhỏ xếp sẵn thành 14 buổi, mỗi buổi khoảng 1 giờ; đánh dấu bài chưa chắc để ôn lại.</span></a>
-        <a href="#chuong-1"><em>≈ 45 phút</em><small class="mut">Chương 1</small><b>Kiến thức cơ sở</b><span>Bài toán định tuyến xe, ví dụ 6 khách tính tay, các phương pháp tối ưu, biên Pareto, công cụ.</span></a>
-        <a href="#chuong-2-bai-toan"><em>≈ 40 phút</em><small class="mut">Chương 2 · Mục 2.1</small><b>Mô hình bài toán</b><span>Ký hiệu, hai hàm mục tiêu, 20 ràng buộc chia 5 nhóm, cách tính chi phí.</span></a>
-        <a href="#chuong-2-ga"><em>≈ 90 phút</em><small class="mut">Chương 2 · Mục 2.2</small><b>Thuật toán di truyền</b><span>Mã hoá, giải mã, chọn lọc, PMX, đột biến, NSGA-II, tìm kiếm cục bộ, AP, quét góc cực.</span></a>
-        <a href="#chuong-3"><em>≈ 40 phút</em><small class="mut">Chương 3</small><b>Dữ liệu, thực nghiệm, hệ thống</b><span>30 bài toán, kết quả 8 thuật toán, kiến trúc hệ thống hỗ trợ lập lộ trình.</span></a>
+        <a href="#hoc-theo-ngay"><em>16 buổi · ≈ 16 giờ</em><small class="mut">Bắt đầu ở đây</small><b>Học theo buổi</b><span>26 bài nhỏ xếp sẵn thành 16 buổi, mỗi buổi khoảng 1 giờ, bắt đầu từ khái niệm nền nên không cần biết trước; đánh dấu bài chưa chắc để ôn lại.</span></a>
+        <a href="#chuong-1"><em>≈ 45 phút</em><small class="mut">Chương 1</small><b>Kiến thức cơ sở</b><span>Khái niệm nền cho người mới, tự lập tuyến cho đội xe, so sánh ba nhóm phương pháp, biên Pareto, công cụ.</span></a>
+        <a href="#chuong-2-bai-toan"><em>≈ 80 phút</em><small class="mut">Chương 2 · Mục 2.1</small><b>Mô tả bài toán</b><span>Hai loại kho, ba dạng tuyến, ví dụ 6 khách tính tay; mô hình toán: hai mục tiêu, 20 ràng buộc, trò chơi tìm lỗi.</span></a>
+        <a href="#chuong-2-ga"><em>≈ 2 giờ</em><small class="mut">Chương 2 · Mục 2.2</small><b>Thuật toán di truyền</b><span>Từ bài toán đồ chơi đến bài toán thật: mã hoá, chọn lọc, lai ghép, đột biến, một thế hệ hoàn chỉnh, NSGA-II, AP, quét góc cực.</span></a>
+        <a href="#chuong-3"><em>≈ 40 phút</em><small class="mut">Chương 3</small><b>Ứng dụng: dữ liệu, thực nghiệm, hệ thống</b><span>30 bài toán, kết quả 8 thuật toán, kiểm định Wilcoxon từng bước, chạy thử hệ thống 6 khối.</span></a>
         <a href="#ke-hoach"><em>13 tuần</em><small class="mut">Việc cần làm</small><b>Kế hoạch thực hiện</b><span>Từng tuần làm gì, đọc gì, code gì, viết mục nào; đánh dấu tiến độ.</span></a>
       </div>
       <div class="note key" style="margin-top:22px"><p><strong>Cách học hiệu quả:</strong> học lần lượt từng buổi ở trang <a href="#hoc-theo-ngay">Học theo buổi</a>: đọc một mục, bấm thử minh hoạ ngay bên dưới, tự làm lại trên giấy, rồi tự kiểm tra. Bài nào chưa chắc thì đánh dấu để được ôn lại. Mọi minh hoạ đều chạy cùng một mô hình chi phí với mã Python của đề tài; mô hình JavaScript đã được đối chiếu và khớp 240/240 lời giải thực nghiệm.</p></div>
@@ -91,16 +91,47 @@
     <div class="band" style="padding-bottom:0">
       <div class="kicker">Chương 1</div>
       <h1>Kiến thức cơ sở</h1>
-      <p class="lead">Tổng quan về bài toán định tuyến xe, các phương pháp tối ưu giải bài toán và công cụ sử dụng. Đọc xong chương này bạn tự tính được quãng đường, tải và tiền phạt của một lời giải nhỏ, và hiểu vì sao lời giải của đề tài là một <em>tập</em> phương án.</p>
+      <p class="lead">Tổng quan về bài toán định tuyến xe, các phương pháp tối ưu giải bài toán và công cụ sử dụng. Chương này không đòi hỏi kiến thức trước: bắt đầu từ các khái niệm nền, tự tay lập tuyến cho một đội xe nhỏ, rồi xem vì sao máy tính không thể thử hết mọi cách và vì sao lời giải của đề tài là một <em>tập</em> phương án.</p>
     </div>
     <div class="sub scroll">
-      <a href="#vrp">1.1 Bài toán định tuyến xe</a><a href="#bung-no">Bùng nổ tổ hợp</a><a href="#kho-khach-xe">Kho, khách, xe</a><a href="#ba-dang-tuyen">Ba dạng tuyến</a><a href="#vi-du-6-khach">Ví dụ 6 khách</a><a href="#phuong-phap">1.2 Phương pháp tối ưu</a><a href="#pareto">Tối ưu đa mục tiêu</a><a href="#cong-cu">1.3 Công cụ</a>
+      <a href="#chuan-bi">Trước khi bắt đầu</a><a href="#vrp">1.1 Bài toán định tuyến xe</a><a href="#tu-lap-tuyen">Tự lập tuyến</a><a href="#bung-no">Bùng nổ tổ hợp</a><a href="#phuong-phap">1.2 Phương pháp tối ưu</a><a href="#so-sanh-pp">So sánh ba nhóm</a><a href="#pareto">Tối ưu đa mục tiêu</a><a href="#cong-cu">1.3 Công cụ</a>
     </div>
+
+    <h2 id="chuan-bi">Trước khi bắt đầu: năm khái niệm nền</h2>
+    <p>Toàn bộ khoá luận xoay quanh một loại câu hỏi: <strong>trong rất nhiều cách làm, cách nào tốt nhất?</strong> Đó là bài toán <em>tối ưu</em>. Chỉ cần nắm năm khái niệm dưới đây là đọc được mọi phần sau.</p>
+    <div class="cmp">
+      <div><h4>Lời giải (phương án)</h4><p>Một cách làm cụ thể. Ví dụ: "xe 1 đi K1 rồi K2, xe 2 đi K3".</p></div>
+      <div><h4>Hàm mục tiêu</h4><p>Con số chấm điểm một lời giải, ví dụ tổng chi phí. Ta muốn nó <strong>nhỏ nhất</strong> (ký hiệu $\min$).</p></div>
+      <div><h4>Ràng buộc</h4><p>Điều lời giải bắt buộc phải thoả, ví dụ "xe không chở quá 100 đơn vị". Vi phạm thì lời giải bị loại.</p></div>
+      <div><h4>Lời giải hợp lệ</h4><p>Lời giải thoả mọi ràng buộc. Trong các lời giải hợp lệ, cái có hàm mục tiêu nhỏ nhất là <strong>lời giải tối ưu</strong>.</p></div>
+      <div><h4>Thuật toán</h4><p>Quy trình từng bước để tìm lời giải tốt. Đề tài dùng <strong>thuật toán di truyền</strong>, bắt chước cách sinh vật tiến hoá.</p></div>
+    </div>
+    <details><summary>Cách đọc các ký hiệu toán sẽ gặp (mở khi cần)</summary>
+      <div class="tbl"><table class="stack">
+        <thead><tr><th>Ký hiệu</th><th>Đọc là</th><th>Ví dụ trong đề tài</th></tr></thead>
+        <tbody>
+          <tr><td>$i \in C$</td><td>$i$ thuộc tập $C$</td><td>$i$ là một khách trong tập khách $C$</td></tr>
+          <tr><td>$R \cup S$</td><td>gộp hai tập</td><td>khách giao gộp khách gom thành toàn bộ khách</td></tr>
+          <tr><td>$\sum_{i \in C} Q_i$</td><td>cộng $Q_i$ với mọi $i$ trong $C$</td><td>tổng lượng hàng cần giao của mọi khách</td></tr>
+          <tr><td>$x_{ij}^{v}$</td><td>chỉ số dưới $i, j$: từ đâu đến đâu; chỉ số trên $v$: xe nào</td><td>$x_{ij}^{v} = 1$ nghĩa là xe $v$ đi thẳng từ $i$ tới $j$</td></tr>
+          <tr><td>$\max\{a, 0\}$</td><td>lấy $a$ nếu dương, ngược lại lấy 0</td><td>số giờ đến muộn: âm (đến sớm) thì coi là 0</td></tr>
+          <tr><td>$[l_i, r_i]$</td><td>khoảng từ $l_i$ đến $r_i$</td><td>khách $i$ muốn được phục vụ từ $l_i$ đến $r_i$</td></tr>
+          <tr><td>$n!$</td><td>$1 \times 2 \times \dots \times n$</td><td>số cách xếp thứ tự $n$ khách</td></tr>
+          <tr><td>$\forall i$</td><td>với mọi $i$</td><td>ràng buộc phải đúng cho từng khách</td></tr>
+          <tr><td>$a \prec b$</td><td>$a$ trội $b$ (tốt hơn hẳn)</td><td>lời giải $a$ rẻ hơn và không dùng nhiều xe hơn $b$</td></tr>
+        </tbody>
+      </table></div>
+    </details>
 
     <h2 id="vrp">1.1. Bài toán định tuyến xe</h2>
     <p><strong>Bài toán định tuyến xe</strong> (Vehicle Routing Problem, VRP) hỏi: có một đội xe và nhiều khách hàng ở các vị trí khác nhau, cần cho xe nào đi qua những khách nào, theo thứ tự nào, để phục vụ hết khách với chi phí thấp nhất. Mỗi xe đi theo một <strong>tuyến</strong> (route): xuất phát từ một kho, ghé lần lượt một số khách rồi kết thúc ở một kho. VRP được Dantzig và Ramser đặt ra năm 1959 và là một trong những bài toán tối ưu tổ hợp được nghiên cứu nhiều nhất.</p>
-    <p>VRP có nhiều biến thể, mỗi biến thể thêm một điều kiện thực tế. Bài toán của đề tài ghép bốn biến thể lại:</p>
-    <div class="tbl"><table class="stack">
+    <div class="easy"><b>Hiểu nhanh</b><dl><dt>Hình dung</dt><dd>Bạn là người điều phối của một công ty giao hàng. Sáng nay có 8 đơn hàng ở 8 địa chỉ và vài chiếc xe tải nhỏ. Bạn phải chia đơn cho từng xe và xếp thứ tự ghé.</dd><dt>Để làm gì</dt><dd>Tìm cách chia và xếp sao cho các xe chạy ít km nhất, dùng ít xe nhất, giao đúng giờ hẹn.</dd><dt>Nếu thiếu</dt><dd>Xếp theo cảm tính thì xe chạy vòng vèo, tốn xăng, trễ hẹn. Với hàng trăm khách mỗi ngày, chênh lệch lên tới hàng chục phần trăm chi phí.</dd></dl></div>
+
+    <h3 id="tu-lap-tuyen">Tự tay lập tuyến</h3>
+    <p>Thử làm người điều phối: bấm lần lượt vào các khách theo thứ tự xe sẽ ghé. Mỗi xe chở tối đa 10 đơn vị hàng, nên phải dùng vài xe. Xong thì so với lời giải tốt nhất.</p>
+    <div class="demo" data-demo="tulaptuyen"></div>
+    <p>Bạn vừa làm đúng việc của một thuật toán định tuyến: <strong>chia khách cho xe</strong> (khách nào đi chung xe) và <strong>xếp thứ tự</strong> (xe ghé ai trước). Bài toán thật có thêm nhiều điều kiện, gọi là các <em>biến thể</em>:</p>
+        <div class="tbl"><table class="stack">
       <thead><tr><th>Biến thể</th><th>Thêm điều kiện gì</th><th>Có trong đề tài?</th></tr></thead>
       <tbody>
         <tr><td>CVRP (Capacitated VRP)</td><td>Xe có sức chứa giới hạn</td><td>Có, sức chứa 100</td></tr>
@@ -117,7 +148,61 @@
     <div class="demo" data-demo="bungno"></div>
     <p>Với nhiều xe, nhiều kho, số cách còn lớn hơn nhiều. Vì vậy không thể thử hết; người ta dùng các <strong>thuật toán tìm kiếm thông minh</strong> (như thuật toán di truyền) để tìm lời giải tốt trong thời gian chấp nhận được.</p>
 
-    <h3 id="kho-khach-xe">Kho, khách hàng và xe</h3>
+    <div class="note"><p>Bài toán cụ thể của đề tài (hai loại kho, ba dạng tuyến, giờ hẹn, ví dụ 6 khách tính tay) được mô tả ở <a href="#kho-khach-xe">Mục 2.1</a>.</p></div>
+
+    <h2 id="phuong-phap">1.2. Các phương pháp tối ưu giải bài toán</h2>
+    <p>Có ba nhóm phương pháp giải bài toán tối ưu tổ hợp. Chúng đánh đổi giữa <strong>độ chính xác</strong> và <strong>thời gian chạy</strong>:</p>
+    <div class="grid3">
+      <div class="card"><h3>Phương pháp chính xác</h3><p>Quy hoạch nguyên, nhánh cận, sinh cột. <strong>Đảm bảo tối ưu</strong> nhưng thời gian tăng theo hàm mũ. Với 100 khách và 15 xe, mô hình đã có hơn 150 000 biến nhị phân $x_{ij}^v$; phần mềm có thể chạy rất lâu mà không xong.</p><p class="mut">Dùng được: vài chục khách.</p></div>
+      <div class="card"><h3>Heuristic cổ điển</h3><p>Láng giềng gần nhất, tiết kiệm Clarke–Wright (1964), quét góc (sweep). Xây lời giải theo một quy tắc đơn giản, <strong>rất nhanh</strong> nhưng thường cách tối ưu khá xa và khó xử lý nhiều ràng buộc cùng lúc.</p><p class="mut">Dùng làm lời giải ban đầu.</p></div>
+      <div class="card"><h3>Metaheuristic</h3><p>Thuật toán di truyền (GA), đàn kiến (ACO), bầy đàn (PSO), tìm kiếm tabu, mô phỏng luyện kim. <strong>Tìm kiếm thông minh</strong> có ngẫu nhiên, cho lời giải tốt trong thời gian hợp lý, không đảm bảo tối ưu tuyệt đối.</p><p class="mut">Đề tài dùng: GA đa mục tiêu NSGA-II.</p></div>
+    </div>
+    <div class="easy"><b>Hiểu nhanh</b><dl><dt>Hình dung</dt><dd>Tìm đường về nhà. <strong>Chính xác</strong>: thử mọi con đường rồi chọn đường ngắn nhất. <strong>Heuristic</strong>: ở mỗi ngã tư cứ rẽ về phía gần nhà nhất. <strong>Metaheuristic</strong>: thử vài đường, nhớ đường nào tốt, kết hợp và sửa dần.</dd><dt>Để làm gì</dt><dd>Chọn công cụ hợp với quy mô bài toán: nhỏ thì giải chính xác được, lớn thì phải chấp nhận lời giải "đủ tốt" trong thời gian ngắn.</dd><dt>Nếu thiếu</dt><dd>Dùng phương pháp chính xác cho 100 khách thì chạy không bao giờ xong; dùng heuristic đơn giản thì lời giải kém xa tối ưu.</dd></dl></div>
+
+    <h3 id="so-sanh-pp">So sánh ba nhóm trên cùng một bài toán</h3>
+    <p>Một xe phải ghé $n$ khách rồi về kho. Bấm "Chạy cả ba" để xem mỗi nhóm phương pháp tìm được tuyến dài bao nhiêu, mất bao lâu và phải xét bao nhiêu lời giải. Kéo $n$ lên để thấy phương pháp chính xác nhanh chóng không dùng được nữa.</p>
+    <div class="demo" data-demo="baphuongphap"></div>
+    <p><strong>Vì sao chọn thuật toán di truyền?</strong> GA chỉ cần <em>đánh giá được</em> một lời giải tốt hay xấu, không cần đạo hàm hay cấu trúc đặc biệt; làm việc với cả quần thể nên tìm được nhiều lời giải cùng lúc, rất hợp với bài toán hai mục tiêu; dễ kết hợp kiến thức của bài toán (phân cụm, khởi tạo thông minh, tìm kiếm cục bộ). Các thuật toán đối chứng trong thực nghiệm cũng thuộc nhóm metaheuristic: MOACO (đàn kiến), MOPSO (bầy đàn), MOEA, MOGA, MOEA/D-TS.</p>
+
+    <h3 id="pareto">Tối ưu đa mục tiêu và biên Pareto</h3>
+    <p>Bài toán có hai mục tiêu cần nhỏ nhất là TOC và NV. Lời giải $a$ <strong>trội</strong> lời giải $b$ (ký hiệu $a \prec b$) khi $a$ không tệ hơn $b$ ở mọi mục tiêu và tốt hơn hẳn ở ít nhất một mục tiêu:</p>
+    $$a \prec b \iff \left(TOC_a \le TOC_b \wedge NV_a \le NV_b\right) \wedge \left(TOC_a < TOC_b \vee NV_a < NV_b\right) \qquad (\mathrm{T1})$$
+    <p><strong>Biên Pareto</strong> là tập các lời giải không bị lời giải nào trội. Trên biên, muốn bớt một xe thì bắt buộc phải tốn thêm tiền. Trong một quần thể, bỏ tầng 1 đi thì phần còn lại lại có biên của nó (tầng 2), cứ thế tiếp tục. Bấm vào một điểm để xem nó trội ai và bị ai trội; bấm vào chỗ trống để thêm lời giải mới.</p>
+    <div class="easy"><b>Hiểu nhanh</b><dl><dt>Hình dung</dt><dd>Mua điện thoại: máy rẻ thì yếu, máy mạnh thì đắt. Không có máy nào vừa rẻ nhất vừa mạnh nhất, nên cửa hàng bày ra một dãy lựa chọn "đáng tiền": không máy nào trong dãy vừa đắt hơn vừa yếu hơn máy khác.</dd><dt>Để làm gì</dt><dd>Đề tài có hai mục tiêu ngược nhau: ít xe thì mỗi xe chạy xa, dễ trễ giờ, tốn tiền. Biên Pareto là dãy phương án "đáng tiền" để người lập kế hoạch tự chọn.</dd><dt>Nếu thiếu</dt><dd>Nếu gộp hai mục tiêu thành một con số cố định thì chỉ ra một phương án và mất hết các lựa chọn khác.</dd></dl></div>
+    <div class="demo" data-demo="pareto"></div>
+    <p>Tầng càng thấp thì lời giải càng tốt. Mục tiêu của thuật toán là <strong>đẩy quần thể về sát góc dưới bên trái</strong> và <strong>trải đều dọc biên</strong>, để người lập kế hoạch có nhiều lựa chọn.</p>
+
+    <h2 id="cong-cu">1.3. Công cụ sử dụng</h2>
+    <div class="tbl"><table class="stack">
+      <thead><tr><th>Công cụ</th><th>Dùng để</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Python 3</strong></td><td>Ngôn ngữ cài đặt toàn bộ thuật toán (thư mục <code>std_ap_solver/</code>). Các thư viện chuẩn <code>csv</code>, <code>math</code>, <code>random</code>, <code>time</code>, <code>argparse</code>, <code>dataclasses</code>.</td></tr>
+        <tr><td><strong>NumPy</strong></td><td>Tính ma trận tương đồng và lặp thông điệp $R$, $A$ của phân cụm AP trên hàng trăm điểm.</td></tr>
+        <tr><td><strong>XlsxWriter</strong></td><td>Xuất bảng kết quả thực nghiệm ra Excel.</td></tr>
+        <tr><td><strong>Kiểm định Wilcoxon</strong></td><td>So sánh ghép cặp hai thuật toán trên 30 bài toán (mức ý nghĩa 0.05). Tự cài đặt trong <code>experiments/tao_bang_bao_cao.py</code>, cho cùng kết quả với <code>scipy.stats.wilcoxon</code>; xem từng bước ở <a href="#kiem-dinh">Chương 3</a>.</td></tr>
+        <tr><td><strong>Pandoc, Mermaid</strong></td><td>Xuất báo cáo Markdown sang Word, vẽ lưu đồ thuật toán.</td></tr>
+        <tr><td><strong>Git, VS Code</strong></td><td>Quản lý mã nguồn, soạn thảo.</td></tr>
+        <tr><td><strong>HTML, JavaScript</strong></td><td>Chính trang web này: cài lại mô hình và GA để minh hoạ, dùng làm nguyên mẫu giao diện cho hệ thống ở Chương 3.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="note"><p>Tiếp theo: <a href="#chuong-2-bai-toan">Mục 2.1 – mô tả bài toán của đề tài</a>.</p></div>
+  </div>
+</section>
+
+<!-- ======================= CHƯƠNG 2.1 ======================= -->
+<section class="page" id="chuong-2-bai-toan" data-title="2.1 Mô tả bài toán">
+  <div class="wrap">
+    <div class="band" style="padding-bottom:0">
+      <div class="kicker">Chương 2. Xây dựng thuật toán di truyền giải bài toán định tuyến xe đa kho giao – nhận có cửa sổ thời gian</div>
+      <h1>2.1. Mô tả bài toán</h1>
+      <p class="lead">Mục này mô tả bài toán của đề tài theo hai lớp. Lớp thứ nhất bằng lời và một ví dụ 6 khách tính tay: hai loại kho, khách giao và khách gom có giờ hẹn, ba dạng tuyến. Lớp thứ hai bằng mô hình toán học của bài báo (Mục 3.4, Eq. (15)–(38)), đã bỏ yếu tố động. Không cần nhớ từng ràng buộc; chỉ cần hiểu mỗi nhóm ràng buộc nói gì.</p>
+    </div>
+    <div class="sub scroll">
+      <a href="#kho-khach-xe">Kho, khách, xe</a><a href="#ba-dang-tuyen">Ba dạng tuyến</a><a href="#vi-du-6-khach">Ví dụ 6 khách</a><a href="#phat-bieu">Phát biểu</a><a href="#ky-hieu">Ký hiệu</a><a href="#ham-muc-tieu">Hàm mục tiêu</a><a href="#tinh-chi-phi">Tính thử chi phí</a><a href="#rang-buoc">Ràng buộc</a><a href="#tim-loi">Tìm lỗi</a><a href="#mo-hinh-thoi-gian">Mô hình thời gian</a>
+    </div>
+
+    <h2 id="kho-khach-xe">Kho, khách hàng và xe</h2>
+    <div class="easy"><b>Hiểu nhanh</b><dl><dt>Hình dung</dt><dd>Một công ty nước giải khát có kho xuất hàng (giao bia, nước cho cửa hàng) và kho tái chế (nhận vỏ chai, két rỗng). Có cửa hàng cần nhận hàng, có cửa hàng cần trả vỏ, và ai cũng hẹn một khung giờ.</dd><dt>Để làm gì</dt><dd>Hiểu rõ ai cần gì, ở đâu, lúc nào; đó là dữ liệu đầu vào của mọi bước sau.</dd><dt>Nếu thiếu</dt><dd>Bỏ qua kho tái chế thì xe gom vỏ phải chạy rỗng về kho xuất, tốn thêm km; bỏ qua giờ hẹn thì lời giải trên giấy rẻ nhưng thực tế bị phạt nặng.</dd></dl></div>
     <div class="grid2">
       <div>
         <p><strong>Hai loại kho:</strong></p>
@@ -137,7 +222,7 @@
       </div>
     </div>
 
-    <h3 id="ba-dang-tuyen">Các kho hợp tác: ba dạng tuyến</h3>
+    <h2 id="ba-dang-tuyen">Các kho hợp tác: ba dạng tuyến</h2>
     <p>Điểm đặc trưng của bài toán là các kho <strong>hợp tác và chia sẻ xe</strong>. Hàng cần giao nằm ở kho giao, nên tuyến có khách giao phải <strong>xuất phát</strong> từ DD; hàng gom được phải mang về kho gom, nên tuyến có khách gom phải <strong>kết thúc</strong> ở PD. Từ đó có đúng ba dạng tuyến:</p>
     <div class="tbl"><table class="stack">
       <thead><tr><th>Dạng tuyến</th><th>Khách trên tuyến</th><th>Kho đầu → kho cuối</th></tr></thead>
@@ -147,9 +232,10 @@
         <tr><td>Chỉ gom</td><td>chỉ khách gom</td><td>PD → PD</td></tr>
       </tbody>
     </table></div>
+    <div class="cmp"><div><h4>Hỗn hợp DD → PD</h4><p>Rời kho xuất với hàng giao, giao xong tiện đường gom vỏ, về thẳng kho tái chế. Không chạy rỗng.</p></div><div><h4>Chỉ giao DD → DD</h4><p>Rời kho xuất, giao hết rồi quay về kho xuất.</p></div><div><h4>Chỉ gom PD → PD</h4><p>Rời kho tái chế với xe rỗng, đi gom rồi quay về kho tái chế.</p></div></div>
     <p><strong>Tải thay đổi dọc tuyến.</strong> Trên tuyến hỗn hợp, xe rời DD với <em>toàn bộ</em> hàng cần giao của tuyến. Mỗi lần giao, tải giảm; mỗi lần gom, tải tăng. Điều kiện sức chứa phải kiểm tra tại <em>mọi</em> điểm, không chỉ lúc xuất phát.</p>
 
-    <h3 id="vi-du-6-khach">Ví dụ 6 khách: tự tính tay</h3>
+    <h2 id="vi-du-6-khach">Ví dụ 6 khách: tự tính tay</h2>
     <p>Mạng rất nhỏ dùng xuyên suốt: kho giao D ở $(0,0)$, kho thu gom P ở $(12,0)$ (km); 3 khách giao K1, K2, K3 và 3 khách gom K4, K5, K6; xe sức chứa 10, vận tốc 30 km/h, tức <strong>mỗi km mất 2 phút</strong>. Một lời giải dùng 3 xe, mỗi xe một dạng tuyến. Chọn tuyến, kéo giờ rời kho và xem giờ đến, tiền phạt, tải trên xe thay đổi ra sao.</p>
     <div class="demo" data-demo="vidu"></div>
     <div class="note key">
@@ -161,56 +247,13 @@
       </ol>
     </div>
 
-    <h2 id="phuong-phap">1.2. Các phương pháp tối ưu giải bài toán</h2>
-    <p>Có ba nhóm phương pháp giải bài toán tối ưu tổ hợp. Chúng đánh đổi giữa <strong>độ chính xác</strong> và <strong>thời gian chạy</strong>:</p>
-    <div class="grid3">
-      <div class="card"><h3>Phương pháp chính xác</h3><p>Quy hoạch nguyên, nhánh cận, sinh cột. <strong>Đảm bảo tối ưu</strong> nhưng thời gian tăng theo hàm mũ. Với 100 khách và 15 xe, mô hình đã có hơn 150 000 biến nhị phân $x_{ij}^v$; phần mềm có thể chạy rất lâu mà không xong.</p><p class="mut">Dùng được: vài chục khách.</p></div>
-      <div class="card"><h3>Heuristic cổ điển</h3><p>Láng giềng gần nhất, tiết kiệm Clarke–Wright (1964), quét góc (sweep). Xây lời giải theo một quy tắc đơn giản, <strong>rất nhanh</strong> nhưng thường cách tối ưu khá xa và khó xử lý nhiều ràng buộc cùng lúc.</p><p class="mut">Dùng làm lời giải ban đầu.</p></div>
-      <div class="card"><h3>Metaheuristic</h3><p>Thuật toán di truyền (GA), đàn kiến (ACO), bầy đàn (PSO), tìm kiếm tabu, mô phỏng luyện kim. <strong>Tìm kiếm thông minh</strong> có ngẫu nhiên, cho lời giải tốt trong thời gian hợp lý, không đảm bảo tối ưu tuyệt đối.</p><p class="mut">Đề tài dùng: GA đa mục tiêu NSGA-II.</p></div>
-    </div>
-    <p><strong>Vì sao chọn thuật toán di truyền?</strong> GA chỉ cần <em>đánh giá được</em> một lời giải tốt hay xấu, không cần đạo hàm hay cấu trúc đặc biệt; làm việc với cả quần thể nên tìm được nhiều lời giải cùng lúc, rất hợp với bài toán hai mục tiêu; dễ kết hợp kiến thức của bài toán (phân cụm, khởi tạo thông minh, tìm kiếm cục bộ). Các thuật toán đối chứng trong thực nghiệm cũng thuộc nhóm metaheuristic: MOACO (đàn kiến), MOPSO (bầy đàn), MOEA, MOGA, MOEA/D-TS.</p>
-
-    <h3 id="pareto">Tối ưu đa mục tiêu và biên Pareto</h3>
-    <p>Bài toán có hai mục tiêu cần nhỏ nhất là TOC và NV. Lời giải $a$ <strong>trội</strong> lời giải $b$ (ký hiệu $a \prec b$) khi $a$ không tệ hơn $b$ ở mọi mục tiêu và tốt hơn hẳn ở ít nhất một mục tiêu:</p>
-    $$a \prec b \iff \left(TOC_a \le TOC_b \wedge NV_a \le NV_b\right) \wedge \left(TOC_a < TOC_b \vee NV_a < NV_b\right) \qquad (\mathrm{T1})$$
-    <p><strong>Biên Pareto</strong> là tập các lời giải không bị lời giải nào trội. Trên biên, muốn bớt một xe thì bắt buộc phải tốn thêm tiền. Trong một quần thể, bỏ tầng 1 đi thì phần còn lại lại có biên của nó (tầng 2), cứ thế tiếp tục. Bấm vào một điểm để xem nó trội ai và bị ai trội; bấm vào chỗ trống để thêm lời giải mới.</p>
-    <div class="demo" data-demo="pareto"></div>
-    <p>Tầng càng thấp thì lời giải càng tốt. Mục tiêu của thuật toán là <strong>đẩy quần thể về sát góc dưới bên trái</strong> và <strong>trải đều dọc biên</strong>, để người lập kế hoạch có nhiều lựa chọn.</p>
-
-    <h2 id="cong-cu">1.3. Công cụ sử dụng</h2>
-    <div class="tbl"><table class="stack">
-      <thead><tr><th>Công cụ</th><th>Dùng để</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Python 3</strong></td><td>Ngôn ngữ cài đặt toàn bộ thuật toán (thư mục <code>std_ap_solver/</code>). Các thư viện chuẩn <code>csv</code>, <code>math</code>, <code>random</code>, <code>time</code>, <code>argparse</code>, <code>dataclasses</code>.</td></tr>
-        <tr><td><strong>NumPy</strong></td><td>Tính ma trận tương đồng và lặp thông điệp $R$, $A$ của phân cụm AP trên hàng trăm điểm.</td></tr>
-        <tr><td><strong>XlsxWriter</strong></td><td>Xuất bảng kết quả thực nghiệm ra Excel.</td></tr>
-        <tr><td><strong>Kiểm định Wilcoxon</strong></td><td>So sánh ghép cặp hai thuật toán trên 30 bài toán (mức ý nghĩa 0.05).</td></tr>
-        <tr><td><strong>Pandoc, Mermaid</strong></td><td>Xuất báo cáo Markdown sang Word, vẽ lưu đồ thuật toán.</td></tr>
-        <tr><td><strong>Git, VS Code</strong></td><td>Quản lý mã nguồn, soạn thảo.</td></tr>
-        <tr><td><strong>HTML, JavaScript</strong></td><td>Chính trang web này: cài lại mô hình và GA để minh hoạ, dùng làm nguyên mẫu giao diện cho hệ thống ở Chương 3.</td></tr>
-      </tbody>
-    </table></div>
-    <div class="note"><p>Tiếp theo: <a href="#chuong-2-bai-toan">Mục 2.1 – mô tả bài toán bằng ngôn ngữ toán học</a>.</p></div>
-  </div>
-</section>
-
-<!-- ======================= CHƯƠNG 2.1 ======================= -->
-<section class="page" id="chuong-2-bai-toan" data-title="2.1 Mô hình bài toán">
-  <div class="wrap">
-    <div class="band" style="padding-bottom:0">
-      <div class="kicker">Chương 2 · Mục 2.1</div>
-      <h1>Mô tả bài toán và mô hình toán học</h1>
-      <p class="lead">Mô hình toán viết bài toán bằng ngôn ngữ chính xác: tham số đã biết, biến quyết định, hàm mục tiêu và ràng buộc. Đây là mô hình của bài báo (Mục 3.4, Eq. (15)–(38)) sau khi bỏ yếu tố động. Không cần nhớ từng ràng buộc; cần hiểu mỗi nhóm ràng buộc nói gì.</p>
-    </div>
-    <div class="sub scroll">
-      <a href="#phat-bieu">Phát biểu</a><a href="#ky-hieu">Ký hiệu</a><a href="#ham-muc-tieu">Hàm mục tiêu</a><a href="#tinh-chi-phi">Tính thử chi phí</a><a href="#rang-buoc">Ràng buộc</a><a href="#mo-hinh-thoi-gian">Mô hình thời gian</a>
-    </div>
-
-    <h2 id="phat-bieu">Phát biểu bài toán</h2>
+    <h2 id="phat-bieu">Phát biểu bài toán bằng ngôn ngữ toán học</h2>
+    <p>Đến đây bài toán đã rõ bằng lời. Phần còn lại viết lại đúng những điều trên bằng ký hiệu, để không ai hiểu sai và để máy tính tính được. Nếu chưa quen ký hiệu, mở bảng <a href="#chuan-bi">cách đọc ký hiệu</a> ở Chương 1.</p>
     <p><strong>Cho:</strong> tập kho giao $W$, tập kho thu gom $O$, tập khách giao $R$ và khách gom $S$ với tọa độ, lượng hàng, cửa sổ thời gian; đội xe đồng nhất sức chứa $\partial_v$, vận tốc $\alpha_v$.</p>
     <p><strong>Tìm:</strong> tập tuyến xe, kho đầu – kho cuối và giờ rời kho của từng xe, sao cho mỗi khách được phục vụ đúng một lần, tuyến đúng dạng, không quá tải tại mọi điểm, đồng thời <strong>tổng chi phí vận hành TOC nhỏ nhất</strong> và <strong>số xe NV nhỏ nhất</strong>.</p>
 
     <h2 id="ky-hieu">Ký hiệu</h2>
+    <p>Ba loại thứ cần đặt tên: <strong>tập hợp</strong> (có những kho, khách, xe nào), <strong>tham số</strong> (con số đã biết trước như sức chứa, giá xăng) và <strong>biến quyết định</strong> (thứ thuật toán phải chọn: xe nào đi cung nào). Biến quyết định chỉ nhận 0 hoặc 1, giống công tắc tắt/bật.</p>
     <div class="grid2">
       <div class="tbl"><table>
         <thead><tr><th>Tập hợp</th><th>Ý nghĩa</th></tr></thead>
@@ -248,6 +291,8 @@
     </table></div>
 
     <h2 id="ham-muc-tieu">Hai hàm mục tiêu</h2>
+    <div class="easy"><b>Hiểu nhanh</b><dl><dt>Hình dung</dt><dd>TOC giống hoá đơn cuối ngày của đội xe: tiền xăng (theo km) + tiền phạt trễ hẹn + tiền khấu hao mỗi xe đã dùng. NV là số xe phải huy động.</dd><dt>Để làm gì</dt><dd>Hai con số này là "điểm" của mọi lời giải; thuật toán chỉ cần tính được chúng là so sánh được lời giải nào tốt hơn.</dd><dt>Nếu thiếu</dt><dd>Chỉ tính km thì thuật toán sẽ dồn khách để đi ngắn nhưng trễ hẹn liên tục; chỉ tính số xe thì mỗi xe chạy rất xa.</dd></dl></div>
+
     $$\min TOC = TC + PC + MC + FC \qquad (\mathrm{M1})$$
     $$\min NV = \sum_{v\in V}\sum_{i\in F}\sum_{j\in C} x_{ij}^{v} \qquad (\mathrm{M2})$$
     <p>Mỗi xe được dùng có đúng một cung đi từ kho tới khách đầu tiên, nên đếm các cung này chính là đếm số xe. TOC gồm bốn khoản:</p>
@@ -271,6 +316,8 @@
     <div class="demo" data-demo="chiphi"></div>
 
     <h2 id="rang-buoc">Ràng buộc: năm nhóm</h2>
+    <div class="easy"><b>Hiểu nhanh</b><dl><dt>Hình dung</dt><dd>Luật chơi. Một lời giải dù rẻ đến đâu mà phạm luật (bỏ sót khách, chở quá tải, mang vỏ chai về kho xuất) thì không dùng được.</dd><dt>Để làm gì</dt><dd>Định nghĩa thế nào là lời giải hợp lệ. Trong thuật toán, bộ giải mã và bộ kiểm tra lời giải chính là các ràng buộc viết thành mã.</dd><dt>Nếu thiếu</dt><dd>Không kiểm tra thì thuật toán có thể "gian lận": bỏ bớt khách để chi phí thấp hơn.</dd></dl></div>
+
     <p>Mô hình có 20 ràng buộc (C1)–(C20). Đọc theo nhóm cho dễ nhớ; mở từng nhóm để xem công thức.</p>
     <div class="tbl"><table class="stack">
       <thead><tr><th>Nhóm</th><th>Ràng buộc</th><th>Nói đơn giản</th></tr></thead>
@@ -310,6 +357,10 @@
       <p>(C17) khử chu trình con: khách của một xe phải nối thành một đường liền, không có vòng kín tách rời kiểu K1 → K2 → K1.</p>
     </details>
 
+    <h3 id="tim-loi">Trò chơi: lời giải này sai ở đâu?</h3>
+    <p>Cách nhanh nhất để hiểu ràng buộc là tìm lỗi. Mỗi lời giải dưới đây cho ví dụ 6 khách hoặc phạm đúng một nhóm ràng buộc, hoặc hợp lệ. Nhìn bản đồ và cột tải, rồi chọn đáp án.</p>
+    <div class="demo" data-demo="timloi"></div>
+
     <h2 id="mo-hinh-thoi-gian">Ghi chú về mô hình thời gian</h2>
     <ul>
       <li><strong>Không có thời gian phục vụ, xe không chờ.</strong> Giờ đến khách kế tiếp = giờ đến khách trước + $d_{ij}/\alpha_v$.</li>
@@ -326,15 +377,28 @@
   <div class="wrap">
     <div class="band" style="padding-bottom:0">
       <div class="kicker">Chương 2 · Mục 2.2</div>
-      <h1>Thuật toán di truyền và các kỹ thuật cải tiến</h1>
-      <p class="lead">Từng thành phần của thuật toán di truyền, mỗi thành phần có một minh hoạ chạy thật. Cuối mục là các kỹ thuật cải tiến cho bài toán: phân cụm AP, phân cụm hai tầng và khởi tạo quét góc cực.</p>
+      <h1>2.2. Thuật toán di truyền và các kỹ thuật cải tiến cho bài toán</h1>
+      <p class="lead">Học thuật toán di truyền theo ba bậc. Bậc 1: xem GA chạy trên một bài toán đồ chơi để nắm ý tưởng. Bậc 2: gặp từng thành phần trên bài toán giao hàng thật. Bậc 3: ghép lại thành một thế hệ hoàn chỉnh. Sau đó là NSGA-II cho hai mục tiêu và ba kỹ thuật cải tiến của đề tài: phân cụm AP, phân cụm hai tầng, khởi tạo quét góc cực.</p>
     </div>
     <div class="sub scroll">
-      <a href="#y-tuong">Ý tưởng</a><a href="#so-do-ga">Sơ đồ</a><a href="#ma-hoa">Mã hoá, giải mã</a><a href="#thich-nghi">Thích nghi, chọn lọc</a><a href="#lai-ghep">Lai ghép PMX</a><a href="#dot-bien">Đột biến</a><a href="#thay-the">Thay thế</a><a href="#nsga2">NSGA-II</a><a href="#tim-kiem-cuc-bo">Tìm kiếm cục bộ</a><a href="#cai-tien">Cải tiến: AP</a><a href="#hai-tang">Hai tầng</a><a href="#goc-cuc">Góc cực</a><a href="#ma-gia">Mã giả</a>
+      <a href="#y-tuong">Ý tưởng</a><a href="#do-choi">GA đồ chơi</a><a href="#thuat-ngu">Thuật ngữ</a><a href="#so-do-ga">Sơ đồ</a><a href="#ma-hoa">Mã hoá, giải mã</a><a href="#thich-nghi">Thích nghi, chọn lọc</a><a href="#lai-ghep">Lai ghép</a><a href="#dot-bien">Đột biến</a><a href="#thay-the">Thay thế</a><a href="#mot-the-he">Một thế hệ</a><a href="#nsga2">NSGA-II</a><a href="#tim-kiem-cuc-bo">Tìm kiếm cục bộ</a><a href="#cai-tien">Cải tiến: AP</a><a href="#hai-tang">Hai tầng</a><a href="#goc-cuc">Góc cực</a><a href="#ma-gia">Mã giả</a>
     </div>
 
     <h2 id="y-tuong">Ý tưởng: bắt chước tiến hoá tự nhiên</h2>
     <p>Trong tự nhiên, cá thể thích nghi tốt sống sót và sinh sản nhiều hơn; con thừa hưởng gen của cha mẹ (lai ghép), đôi khi có thay đổi ngẫu nhiên (đột biến). <strong>Thuật toán di truyền</strong> (Genetic Algorithm, GA), do John Holland đề xuất những năm 1970, áp dụng đúng ý tưởng này: mỗi lời giải là một cá thể; lời giải càng tốt càng dễ được chọn làm cha mẹ; ghép hai lời giải tốt để tạo con; thỉnh thoảng thay đổi ngẫu nhiên; lặp qua nhiều thế hệ.</p>
+    <div class="easy"><b>Hiểu nhanh</b><dl><dt>Hình dung</dt><dd>Một nhà chăn nuôi muốn giống bò cho nhiều sữa. Mỗi năm chọn những con tốt nhất cho phối giống, bê con mang một nửa đặc điểm của bố và một nửa của mẹ, thỉnh thoảng có đặc điểm mới lạ. Sau nhiều đời, cả đàn tốt dần lên.</dd><dt>Để làm gì</dt><dd>Tìm lời giải tốt cho bài toán quá lớn để thử hết, mà chỉ cần biết <em>chấm điểm</em> một lời giải.</dd><dt>Nếu thiếu</dt><dd>Thử ngẫu nhiên từng lời giải thì như mò kim đáy biển; sửa một lời giải duy nhất thì dễ kẹt ở chỗ "tạm được".</dd></dl></div>
+
+    <h2 id="do-choi">Bậc 1: xem GA chạy trên bài toán đồ chơi</h2>
+    <p>Trước khi đụng tới xe và kho, hãy xem GA giải một bài toán thật đơn giản: <strong>tìm chỗ thấp nhất trên một đường cong gập ghềnh</strong>. Mỗi cá thể là một chuỗi 8 bit 0/1, đổi ra số được một vị trí $x$ từ 0 đến 255. Bấm "Bước tiếp" nhiều lần để đi qua đủ năm bước của một thế hệ, rồi bấm "Tự chạy" để xem cả quần thể dồn dần về đáy sâu nhất.</p>
+    <div class="demo" data-demo="gadochoi"></div>
+    <div class="note key"><p><strong>Tự thử ba thí nghiệm:</strong></p><ol>
+      <li>Kéo mp về 0 rồi bấm "Quần thể mới", "Tự chạy": quần thể kẹt ở bên trái, không bao giờ tới đáy sâu nhất. Lý do: mọi cá thể ban đầu có bit đầu tiên bằng 0, lai ghép chỉ tráo bit giữa cha mẹ nên không thể sinh ra bit 1 ở vị trí đó. Chỉ <strong>đột biến</strong> mới tạo ra được điều cha mẹ không có. Kẹt như vậy gọi là <strong>hội tụ sớm</strong>.</li>
+      <li>Kéo mp lên 0.3: quần thể nhảy lung tung, khó đứng yên ở đáy. Đột biến quá nhiều thì GA thành tìm kiếm ngẫu nhiên.</li>
+      <li>Bỏ chọn "Giữ ưu tú": đường "tốt nhất" có lúc đi lên, tức là lời giải tốt đã bị đánh mất.</li></ol></div>
+
+    <h2 id="thuat-ngu">Bậc 2: các thành phần trên bài toán giao hàng</h2>
+    <p>Bài toán đồ chơi dùng chuỗi bit; bài toán giao hàng dùng <strong>thứ tự khách</strong>. Mọi thuật ngữ vẫn giữ nguyên ý nghĩa. Bấm từng thuật ngữ để thấy nó nằm ở đâu trên ví dụ 6 khách của Mục 2.1.</p>
+    <div class="demo" data-demo="giaiphau"></div>
     <div class="tbl"><table class="stack">
       <thead><tr><th>Thuật ngữ</th><th>Tiếng Anh</th><th>Trong bài toán định tuyến</th></tr></thead>
       <tbody>
@@ -349,7 +413,8 @@
     </table></div>
 
     <h2 id="so-do-ga">Sơ đồ tổng quát</h2>
-    <div class="flow"><span>Khởi tạo quần thể P</span><i>→</i><span>Giải mã, đánh giá</span><i>→</i><span>Chọn lọc cha mẹ</span><i>→</i><span>Lai ghép (cp)</span><i>→</i><span>Đột biến (mp)</span><i>→</i><span>Giải mã, đánh giá con</span><i>→</i><span>Thay thế, giữ ưu tú</span><i>→</i><span>Đủ thế hệ? → trả về tập Pareto</span></div>
+    <p>Mọi GA đều lặp cùng một vòng. Bấm vào một bước để tới phần giải thích của bước đó.</p>
+    <div class="flow"><a href="#khoi-tao">Khởi tạo quần thể P</a><i>→</i><a href="#ma-hoa">Giải mã, đánh giá</a><i>→</i><a href="#thich-nghi">Chọn lọc cha mẹ</a><i>→</i><a href="#lai-ghep">Lai ghép (cp)</a><i>→</i><a href="#dot-bien">Đột biến (mp)</a><i>→</i><a href="#ma-hoa">Giải mã, đánh giá con</a><i>→</i><a href="#thay-the">Thay thế, giữ ưu tú</a><i>→</i><a href="#mot-the-he">Đủ thế hệ? → trả về tập Pareto</a></div>
 <pre><code>Đầu vào: N, cp, mp, M_gen
 1  Khởi tạo quần thể P gồm N cá thể; đánh giá
 2  for gen = 1..M_gen
@@ -360,6 +425,7 @@
 7  return cá thể (tập cá thể) tốt nhất</code></pre>
 
     <h2 id="ma-hoa">Mã hoá và giải mã</h2>
+    <div class="easy"><b>Hiểu nhanh</b><dl><dt>Hình dung</dt><dd>Nhiễm sắc thể giống danh sách "thứ tự gọi tên" các khách; bộ giải mã là người điều phối đọc danh sách từ trên xuống, xếp khách lên xe đang mở, xe sắp đầy thì gọi xe mới.</dd><dt>Để làm gì</dt><dd>GA chỉ biết xáo trộn, cắt ghép các dãy số. Mã hoá biến lời giải phức tạp (nhiều xe, nhiều kho, giờ rời kho) thành một dãy số để GA thao tác được.</dd><dt>Nếu thiếu</dt><dd>Mã hoá kém thì phần lớn con sinh ra là lời giải sai (quá tải, sót khách) và phải bỏ đi.</dd></dl></div>
     <p><strong>Mã hoá</strong> là bước quan trọng nhất khi áp dụng GA. Bài toán định tuyến dùng <strong>mã hoá hoán vị</strong>: nhiễm sắc thể là một cách sắp thứ tự các khách, mỗi khách xuất hiện đúng một lần. Hoán vị chỉ cho biết <em>thứ tự xét khách</em>; bước <strong>giải mã</strong> cắt thứ tự đó thành các tuyến:</p>
     <ol class="steps">
       <li>Duyệt hoán vị từ trái sang phải, thêm khách vào tuyến đang mở.</li>
@@ -374,6 +440,7 @@
     <p>Quần thể ban đầu gồm $N$ nhiễm sắc thể, cách đơn giản nhất là xáo trộn ngẫu nhiên. Quần thể ban đầu cần <strong>đủ đa dạng</strong> (khám phá nhiều vùng) nhưng <strong>không quá tệ</strong> (hội tụ nhanh hơn). Hai yêu cầu ngược nhau; thuật toán đề xuất dung hoà bằng khởi tạo quét góc cực đa chiến lược (<a href="#goc-cuc">xem bên dưới</a>).</p>
 
     <h2 id="thich-nghi">Hàm thích nghi và chọn lọc</h2>
+    <div class="easy"><b>Hiểu nhanh</b><dl><dt>Hình dung</dt><dd>Chọn lọc giống tuyển cầu thủ: người giỏi được gọi nhiều hơn, nhưng thỉnh thoảng người kém hơn vẫn được thử để đội không chỉ toàn một kiểu.</dd><dt>Để làm gì</dt><dd>Dồn cơ hội sinh con cho lời giải tốt, để đặc điểm tốt lan ra cả quần thể.</dd><dt>Nếu thiếu</dt><dd>Chọn ngẫu nhiên thì GA không tiến bộ; chỉ chọn đúng người giỏi nhất thì cả quần thể nhanh chóng giống hệt nhau và kẹt.</dd></dl></div>
     <p>Bài báo gộp hai mục tiêu thành một độ thích nghi (Eq. 54), chuẩn hoá theo giá trị lớn nhất trong quần thể để TOC (hàng nghìn USD) không lấn át NV (vài xe):</p>
     $$fit = \frac{1}{\dfrac{TOC}{TOC_{\max}} + \dfrac{NV}{NV_{\max}}} \qquad (\mathrm{G1})$$
     <p><strong>Chọn lọc</strong> quyết định ai được làm cha mẹ: cá thể tốt được chọn nhiều hơn, cá thể kém vẫn có cơ hội để giữ đa dạng.</p>
@@ -385,7 +452,10 @@
     <div class="demo" data-demo="chonloc"></div>
 
     <h2 id="lai-ghep">Lai ghép PMX</h2>
-    <p>Lai ghép một điểm kiểu nhị phân <strong>hỏng với hoán vị</strong>: Cha 1 = <code>1 2 3 | 4 5 6</code>, Cha 2 = <code>4 5 1 | 2 6 3</code> cho con <code>1 2 3 2 6 3</code>, khách 2 và 3 xuất hiện hai lần, khách 4 và 5 bị mất. Vì vậy bài báo dùng <strong>PMX</strong> (Partially Mapped Crossover, Fig. 4):</p>
+    <div class="easy"><b>Hiểu nhanh</b><dl><dt>Hình dung</dt><dd>Ghép hai lịch trình tốt: lấy một đoạn tuyến hay của lịch thứ nhất, phần còn lại theo thứ tự của lịch thứ hai.</dd><dt>Để làm gì</dt><dd>Tạo lời giải mới thừa hưởng điểm mạnh của cả cha và mẹ. Đây là bước tạo ra phần lớn tiến bộ của GA.</dd><dt>Nếu thiếu</dt><dd>Không lai ghép thì các lời giải tốt không bao giờ được kết hợp với nhau; GA chỉ còn đột biến, tiến rất chậm.</dd></dl></div>
+    <p>Ở bài toán đồ chơi, cắt chuỗi bit ở một điểm rồi ghép là xong. Với thứ tự khách thì cách đó <strong>hỏng</strong>. Thử ngay:</p>
+    <div class="demo" data-demo="motdiem"></div>
+    <p>Vì vậy bài báo dùng <strong>PMX</strong> (Partially Mapped Crossover, Fig. 4): vẫn cắt ghép, nhưng có thêm một <em>bảng ánh xạ</em> để sửa các gen bị trùng.</p>
     <ol class="steps">
       <li>Chọn ngẫu nhiên hai điểm cắt, xác định một đoạn giữa.</li>
       <li>Con 1 nhận nguyên đoạn giữa của Cha 2.</li>
@@ -398,11 +468,13 @@
     <p>PMX giữ <strong>vị trí tuyệt đối</strong> của nhiều gen từ Cha 1 và một <strong>đoạn liền</strong> từ Cha 2. Với bài toán định tuyến, đoạn liền là một chuỗi khách đi liên tiếp, nên con thừa hưởng được một phần tuyến tốt. (Lai ghép thứ tự OX thì giữ <em>thứ tự tương đối</em>.) Bài báo dùng $cp = 0.9$.</p>
 
     <h2 id="dot-bien">Đột biến</h2>
+    <div class="easy"><b>Hiểu nhanh</b><dl><dt>Hình dung</dt><dd>Thỉnh thoảng đổi chỗ hai khách trong lịch một cách ngẫu nhiên, như người điều phối "thử xem sao".</dd><dt>Để làm gì</dt><dd>Đưa vào đặc điểm mới mà cha mẹ không có, giúp quần thể thoát khỏi chỗ kẹt. Bạn đã thấy điều này ở thí nghiệm mp = 0 của bài toán đồ chơi.</dd><dt>Nếu thiếu</dt><dd>Không đột biến thì sau vài chục thế hệ mọi cá thể giống nhau, lai ghép không tạo ra gì mới: hội tụ sớm.</dd></dl></div>
     <p>Đột biến thay đổi ngẫu nhiên một chút trên nhiễm sắc thể con với xác suất nhỏ $mp$, giúp quần thể không bị kẹt khi mọi cá thể đã giống nhau. Bài báo dùng <strong>hoán đổi</strong> và cho xác suất <strong>giảm dần</strong> theo thế hệ (Eq. 55), đây chính là chữ "A" (Adaptive) trong tên ANSGA-II:</p>
     $$mp = mp_0\left(1 - \frac{gen}{M_{gen}}\right),\qquad mp_0 = 0.05 \qquad (\mathrm{G4})$$
     <div class="demo" data-demo="dotbien"></div>
 
     <h2 id="thay-the">Thay thế thế hệ, tính ưu tú, tham số</h2>
+    <div class="easy"><b>Hiểu nhanh</b><dl><dt>Hình dung</dt><dd>Cuối mỗi năm chỉ giữ lại số bò bằng sức chứa chuồng, ưu tiên con tốt nhất, dù là bố mẹ hay bê con.</dd><dt>Để làm gì</dt><dd>Giữ kích thước quần thể cố định và không bao giờ đánh mất lời giải tốt nhất đã tìm được.</dd><dt>Nếu thiếu</dt><dd>Con thay hết cha thì lời giải tốt có thể biến mất: như thí nghiệm tắt "Giữ ưu tú" ở bài toán đồ chơi.</dd></dl></div>
     <p><strong>Thay toàn bộ</strong> (con thay hết cha) có thể đánh mất lời giải tốt nhất. <strong>Giữ ưu tú</strong> (elitism): gộp cha và con rồi chọn $N$ cá thể tốt nhất, nên lời giải tốt không bao giờ bị mất. NSGA-II dùng cách này. Điều kiện dừng: đủ $M_{gen}$ thế hệ, hết thời gian, hoặc không cải thiện sau nhiều thế hệ.</p>
     <div class="tbl"><table class="stack">
       <thead><tr><th>Tham số</th><th>Lớn quá thì</th><th>Nhỏ quá thì</th><th>Bài báo dùng</th></tr></thead>
@@ -415,7 +487,13 @@
     </table></div>
     <p><strong>Khám phá và khai thác.</strong> Lai ghép và chọn lọc thiên về khai thác (tinh chỉnh quanh lời giải tốt); đột biến và quần thể đa dạng thiên về khám phá (tìm vùng mới). Khám phá quá ít thì <strong>hội tụ sớm</strong>: cả quần thể kẹt ở một lời giải chưa tốt.</p>
 
+    <h2 id="mot-the-he">Bậc 3: ghép lại thành một thế hệ hoàn chỉnh</h2>
+    <p>Giờ ghép mọi thành phần trên ví dụ 6 khách: 6 cá thể đi qua đánh giá, chọn lọc, lai ghép PMX, đột biến, đánh giá con và thay thế. Bấm "Bước tiếp" để đi từng bước, bấm một dòng để xem tuyến của cá thể đó trên bản đồ. Chạy thêm vài thế hệ và so TOC' tốt nhất với lời giải tốt nhất có thể (tìm bằng cách thử hết 720 thứ tự).</p>
+    <div class="demo" data-demo="vongdoi"></div>
+    <p>Đây đúng là vòng lặp của thuật toán trong đề tài, chỉ khác quy mô: 100 cá thể, 150 thế hệ, hàng trăm khách. Bước thay thế ở trên đã dùng cách chọn của NSGA-II; phần tiếp theo giải thích cách đó.</p>
+
     <h2 id="nsga2">NSGA-II: thuật toán di truyền đa mục tiêu</h2>
+    <div class="easy"><b>Hiểu nhanh</b><dl><dt>Hình dung</dt><dd>Xếp hạng học sinh theo cả Toán và Văn. "Tầng 1" là những bạn không ai hơn hẳn mình ở cả hai môn. Bỏ tầng 1 ra, những bạn còn lại không ai hơn hẳn là "tầng 2", cứ thế. Trong cùng tầng, ưu tiên bạn có điểm "khác người" để lớp đa dạng.</dd><dt>Để làm gì</dt><dd>Chọn ai được sống sót khi có hai mục tiêu, mà không phải gộp chúng thành một con số.</dd><dt>Nếu thiếu</dt><dd>Chỉ dùng một độ thích nghi gộp thì quần thể dồn về một kiểu lời giải, biên Pareto cuối cùng chỉ còn vài điểm.</dd></dl></div>
     <p><strong>NSGA-II</strong> (Deb và cộng sự, 2002) giữ nguyên khung GA, chỉ thay bước thay thế bằng cách chọn theo hai tiêu chí lần lượt: <strong>tầng biên Pareto</strong> (tầng thấp tốt hơn) và, trong cùng tầng, <strong>khoảng cách đám đông</strong> (vùng thưa được ưu tiên để quần thể trải đều dọc biên).</p>
     <div class="grid2">
       <div><h4>Sắp xếp không trội nhanh</h4>
@@ -423,12 +501,13 @@
       <p class="mut">Chi phí khoảng $M \cdot |Q|^2$ phép so sánh.</p></div>
       <div><h4>Khoảng cách đám đông</h4>
       $$CD_i = \sum_{m\in\{TOC,\,NV\}} \frac{f_m^{(i+1)} - f_m^{(i-1)}}{f_m^{\max} - f_m^{\min}} \qquad (\mathrm{G5})$$
-      <p>Hai cá thể đầu mút của tầng nhận $CD = \infty$. So sánh: $i \prec_n j \iff rank_i < rank_j \vee (rank_i = rank_j \wedge CD_i > CD_j)$ (G6).</p></div>
+      <p>Hai cá thể đầu mút của tầng nhận $CD = \infty$. So sánh hai cá thể (G6): $$i \prec_n j \iff rank_i < rank_j \vee (rank_i = rank_j \wedge CD_i > CD_j)$$</p></div>
     </div>
     <p><strong>Một thế hệ NSGA-II:</strong> từ quần thể cha $P$ sinh quần thể con $F$; gộp $Q = P \cup F$ ($2N$ cá thể); xếp tầng và tính $CD$; lấy trọn các tầng đầu khi còn chỗ; gặp <strong>tầng tràn</strong> thì lấy theo $CD$ giảm dần. Minh hoạ dưới đây dùng 10 lời giải của Bảng 2, giữ lại $N = 5$.</p>
     <div class="demo" data-demo="nsga"></div>
 
     <h2 id="tim-kiem-cuc-bo">Tìm kiếm cục bộ phá – sửa</h2>
+    <div class="easy"><b>Hiểu nhanh</b><dl><dt>Hình dung</dt><dd>Xếp vali mãi không gọn: lấy ra vài món nằm gần nhau rồi nhét lại từng món vào chỗ vừa nhất.</dd><dt>Để làm gì</dt><dd>Sửa sâu lời giải tốt nhất khi GA không còn tiến bộ, thay vì chờ lai ghép và đột biến may mắn.</dd><dt>Nếu thiếu</dt><dd>GA có thể đứng yên rất lâu ở một lời giải gần tốt.</dd></dl></div>
     <p>GA đôi khi bị kẹt: nghiệm tốt nhất $g_{best}$ không cải thiện nữa. Khi $g_{best}$ không đổi trong $R_{Lg} = 15$ thế hệ liên tiếp, thuật toán "phá" một phần lời giải rồi "sửa" lại (Table 9 của bài báo):</p>
     <ol class="steps">
       <li>Chọn ngẫu nhiên một khách để gỡ khỏi tuyến.</li>
@@ -439,6 +518,7 @@
     <div class="demo" data-demo="tkcb"></div>
 
     <h2 id="cai-tien">Kỹ thuật cải tiến 1: phân cụm lan truyền ái lực (AP)</h2>
+    <div class="easy"><b>Hiểu nhanh</b><dl><dt>Hình dung</dt><dd>Một lớp học tự bầu nhóm trưởng bằng cách nhắn tin: mỗi bạn nhắn "bạn hợp làm trưởng nhóm của mình đến đâu", người được nhiều bạn ủng hộ nhắn lại "mình sẵn sàng". Sau vài vòng nhắn tin, các nhóm tự hình thành.</dd><dt>Để làm gì</dt><dd>Gom trước những khách "nên đi chung xe" (gần nhau, giờ hẹn hợp nhau) để GA bắt đầu từ các lời giải hợp lý.</dd><dt>Nếu thiếu</dt><dd>GA bắt đầu từ thứ tự ngẫu nhiên: tuyến nhảy cóc khắp bản đồ, cần nhiều thế hệ mới gỡ ra được.</dd></dl></div>
     <p>Nếu chia khách thành các nhóm "nên đi chung xe" trước khi chạy GA, thuật toán có điểm xuất phát tốt hơn nhiều. <strong>AP</strong> (Frey và Dueck, 2007) là thuật toán phân cụm học máy không giám sát với hai ưu điểm so với k-means: <strong>tự xác định số cụm</strong>, và <strong>tâm cụm là một điểm dữ liệu thật</strong> (một khách hoặc một kho). AP chỉ cần ma trận tương đồng $s(i,k)$, nên có thể tự thiết kế độ đo tính cả thời gian và tải trọng.</p>
     <p>Các điểm "nhắn tin" cho nhau: <strong>độ phù hợp</strong> $R(i,k)$ ($i$ thấy $k$ hợp làm tâm của mình đến đâu) và <strong>độ sẵn sàng</strong> $A(i,k)$ ($k$ sẵn sàng làm tâm cho $i$ đến đâu, dựa vào số điểm khác ủng hộ $k$):</p>
     $$R(i,k) \leftarrow s(i,k) - \max_{k'\ne k}\{A(i,k') + s(i,k')\} \qquad (\mathrm{L2})$$
@@ -466,6 +546,7 @@
     <p>Tầng 2 không ấn định xe: bộ giải mã vẫn cắt theo sức chứa, và lai ghép, đột biến có thể phá khối ở các thế hệ sau. Nó chỉ làm cho khách cùng cụm <strong>có xu hướng</strong> đi chung xe và được ghé liên tiếp.</p>
 
     <h3 id="goc-cuc">Kỹ thuật cải tiến 3: khởi tạo quét góc cực đa chiến lược</h3>
+    <div class="easy"><b>Hiểu nhanh</b><dl><dt>Hình dung</dt><dd>Người đưa thư đứng giữa khu phố, đi giao theo một vòng như kim đồng hồ quét, không chạy qua chạy lại.</dd><dt>Để làm gì</dt><dd>Tạo quần thể ban đầu vừa tốt (khách liền nhau thì nằm gần nhau) vừa đa dạng (ba chiến lược khác nhau).</dd><dt>Nếu thiếu</dt><dd>Khởi tạo ngẫu nhiên thì quần thể ban đầu rất tệ; khởi tạo cùng một kiểu thì quần thể thiếu đa dạng.</dd></dl></div>
     <p>Xếp khách theo góc nhìn từ trọng tâm các kho, như kim đồng hồ quét một vòng: $\theta = \mathrm{atan2}(y - \bar{y}_c, x - \bar{x}_c)$ (P8). Khách liền nhau trên nhiễm sắc thể nằm cạnh nhau trong không gian, tuyến không bị "nhảy cóc". Sắp lần lượt cặp kho → cụm nhỏ → khách theo góc cực, rồi tạo $N$ cá thể theo ba chiến lược để giữ đa dạng: <strong>50% quét vòng</strong> (dịch điểm bắt đầu, đảo chiều ngẫu nhiên), <strong>30% ưu tiên cửa sổ thời gian</strong> (sắp theo $l_i, r_i$), <strong>20% xáo trộn</strong> trong khối.</p>
     <div class="demo" data-demo="polar"></div>
 
@@ -499,16 +580,17 @@
 </section>
 
 <!-- ======================= CHƯƠNG 3 ======================= -->
-<section class="page" id="chuong-3" data-title="Chương 3. Dữ liệu, thực nghiệm, hệ thống">
+<section class="page" id="chuong-3" data-title="Chương 3. Ứng dụng">
   <div class="wrap">
     <div class="band" style="padding-bottom:0">
       <div class="kicker">Chương 3</div>
-      <h1>Dữ liệu, kết quả thực nghiệm và hệ thống hỗ trợ</h1>
-      <p class="lead">Dữ liệu 30 bài toán của bài báo gốc (bỏ khách động), kết quả so sánh 8 thuật toán, và các khối cần xây dựng cho hệ thống hỗ trợ lập lộ trình giao – nhận hàng.</p>
+      <h1>Ứng dụng thuật toán di truyền xây dựng hệ thống hỗ trợ lập lộ trình giao – nhận hàng</h1>
+      <p class="lead">Dữ liệu 30 bài toán của bài báo gốc (bỏ khách động), kết quả so sánh 8 thuật toán kèm cách đọc kiểm định thống kê, và hệ thống hỗ trợ lập lộ trình: từ dữ liệu đầu vào đến lịch trình cho tài xế, có bản chạy thử ngay trên trang.</p>
     </div>
-    <div class="sub scroll"><a href="#du-lieu">3.1 Dữ liệu</a><a href="#thiet-lap">Thiết lập</a><a href="#ket-qua">3.2 Kết quả</a><a href="#kiem-dinh">Kiểm định</a><a href="#he-thong">3.3 Hệ thống</a></div>
+    <div class="sub scroll"><a href="#du-lieu">3.1 Dữ liệu</a><a href="#thiet-lap">Thiết lập</a><a href="#ket-qua">3.2 Kết quả thực nghiệm</a><a href="#kiem-dinh">Kiểm định</a><a href="#he-thong">3.3 Hệ thống</a><a href="#chay-thu">Chạy thử hệ thống</a></div>
 
     <h2 id="du-lieu">3.1. Dữ liệu</h2>
+    <div class="easy"><b>Hiểu nhanh</b><dl><dt>Hình dung</dt><dd>Đề thi chung cho mọi thí sinh: cùng 30 bài toán, mọi thuật toán phải giải, nhờ vậy so sánh mới công bằng.</dd><dt>Để làm gì</dt><dd>Đánh giá thuật toán trên dữ liệu đã công bố, người khác có thể chạy lại và kiểm tra.</dd><dt>Nếu thiếu</dt><dd>Tự tạo dữ liệu riêng thì không so được với kết quả của bài báo gốc.</dd></dl></div>
     <p>Dữ liệu là <strong>30 bài toán</strong> do tác giả bài báo gốc công bố (kho <code>Instance-and-case-master</code>). Có 5 quy mô (43, 62, 91, 110, 140 khách) và 6 cấu hình kho (1–3 kho giao, 1–3 kho thu gom). Đề tài <strong>bỏ khách thu gom động</strong> (cột <code>Known time</code> &gt; 0), giữ lại khách tĩnh.</p>
     <div class="grid2">
       <div>
@@ -549,6 +631,7 @@
     </ul>
 
     <h2 id="ket-qua">3.2. Các kết quả thực nghiệm</h2>
+    <p>Chọn chỉ số và phạm vi để so 8 thuật toán. Với chi phí, quãng đường, phạt và số xe, <strong>thanh ngắn hơn là tốt hơn</strong>; dấu ★ đánh dấu thuật toán tốt nhất. Chọn một bài toán cụ thể để xem tuyến xe trên bản đồ.</p>
     <div class="demo" data-demo="ketqua"></div>
     <div class="grid2">
       <div class="note key">
@@ -565,6 +648,8 @@
     </ul>
 
     <h3 id="kiem-dinh">Kiểm định Wilcoxon ghép cặp (30 bài toán)</h3>
+    <div class="easy"><b>Hiểu nhanh</b><dl><dt>Hình dung</dt><dd>Hai bạn thi cùng 30 đề. Bạn A thắng 29 đề thì gần như chắc A giỏi hơn; thắng 18/30 thì có thể chỉ là may. Kiểm định cho biết "may" đến mức nào bằng một con số p.</dd><dt>Để làm gì</dt><dd>Khẳng định khác biệt giữa hai thuật toán là thật, không phải do ngẫu nhiên. p &lt; 0.05 được coi là có ý nghĩa.</dd><dt>Nếu thiếu</dt><dd>Chỉ so trung bình thì một bài toán có chi phí rất lớn (như Bài toán 15) có thể quyết định cả kết luận.</dd></dl></div>
+
     <div class="tbl"><table class="stack">
       <thead><tr><th>STD-AP (2 tầng) so với</th><th class="n">Tốt hơn ở</th><th class="n">Giảm TOC' trung bình</th><th class="n">p</th></tr></thead>
       <tbody>
@@ -578,8 +663,10 @@
       </tbody>
     </table></div>
     <p class="mut">p &lt; 0.05 nghĩa là khác biệt có ý nghĩa thống kê. Kiểm định Wilcoxon ghép cặp không giả định phân phối chuẩn, phù hợp khi so hai thuật toán trên cùng một bộ bài toán.</p>
+    <p>Bảng trên được tính như sau. Chọn thuật toán B và đi qua bốn bước; các giá trị p khớp đúng bảng.</p>
+    <div class="demo" data-demo="wilcoxon"></div>
 
-    <h2 id="he-thong">3.3. Xây dựng hệ thống hỗ trợ lập lộ trình</h2>
+    <h2 id="he-thong">3.3. Xây dựng hệ thống hỗ trợ lập lộ trình giao – nhận hàng</h2>
     <p>Hệ thống đưa thuật toán vào tay người lập kế hoạch: nhập dữ liệu kho, khách, đội xe; chạy thuật toán; xem và chọn phương án trên biên Pareto; xuất lộ trình cho tài xế. Kiến trúc gợi ý gồm 6 khối:</p>
     <div class="flow"><span>1. Nhập dữ liệu</span><i>→</i><span>2. Tiền xử lý, kiểm tra</span><i>→</i><span>3. Phân cụm AP</span><i>→</i><span>4. Giải bằng GA</span><i>→</i><span>5. Kiểm tra lời giải</span><i>→</i><span>6. Hiển thị, chọn, xuất</span></div>
     <div class="tbl"><table class="stack">
@@ -590,7 +677,7 @@
         <tr><td>Phân cụm</td><td>AP với độ đo STD-AP, phân cụm 2 tầng</td><td><code>std_ap_ansga2.py</code></td></tr>
         <tr><td>Giải</td><td>ANSGA-II với tham số chỉnh được, hiển thị tiến độ</td><td><code>ap_ansga2_baseline.py</code>: <code>solve</code></td></tr>
         <tr><td>Kiểm tra</td><td>Tính lại chi phí, kiểm tra tải, dạng tuyến, mỗi khách một lần</td><td><code>solution_verifier.py</code></td></tr>
-        <tr><td>Hiển thị, xuất</td><td>Bản đồ tuyến, biên Pareto, bảng lịch trình từng xe (giờ rời kho, giờ đến, tải); xuất Excel/PDF</td><td><code>reporter.py</code>, <code>export_ablation_excel.py</code></td></tr>
+        <tr><td>Hiển thị, xuất</td><td>Bản đồ tuyến, biên Pareto, bảng lịch trình từng xe (giờ rời kho, giờ đến, tải); xuất Excel/PDF</td><td><code>reporter.py</code>, <code>experiments/tao_bang_bao_cao.py</code></td></tr>
       </tbody>
     </table></div>
     <div class="grid2">
@@ -599,6 +686,10 @@
       <div><h4>Gợi ý công nghệ</h4>
         <ul><li><strong>Streamlit</strong> (nhanh, thuần Python) hoặc <strong>Flask/FastAPI + HTML</strong> (linh hoạt hơn).</li><li>Bản đồ: Folium/Leaflet với tọa độ thật; dữ liệu benchmark dùng biểu đồ toạ độ phẳng.</li><li>Chạy thuật toán trong luồng nền, gửi tiến độ từng thế hệ ra giao diện.</li><li>Nguyên mẫu giao diện: <a href="#phong-thi-nghiem">Phòng thí nghiệm</a> của trang này.</li></ul></div>
     </div>
+
+    <h3 id="chay-thu">Chạy thử hệ thống trên ví dụ 6 khách</h3>
+    <p>Đi lần lượt qua 6 khối để thấy dữ liệu biến đổi ra sao: bảng dữ liệu thô, ma trận khoảng cách, các cụm khách, đường hội tụ của GA, kết quả kiểm tra, và cuối cùng là lịch trình từng xe có thể tải về.</p>
+    <div class="demo" data-demo="hethong"></div>
   </div>
 </section>
 
@@ -628,7 +719,7 @@
     <div class="band" style="padding-bottom:6px">
       <div class="kicker">Lộ trình học từng bước</div>
       <h1>Học theo buổi</h1>
-      <p class="lead">Kiến thức được chia thành 25 bài nhỏ, xếp sẵn thành 14 buổi, mỗi buổi khoảng 1 giờ. Mỗi bài có mục tiêu và các bước: đọc, bấm thử minh hoạ, tự làm trên giấy, tự kiểm tra. Học xong một bài, đánh dấu <em>hiểu rõ</em> hoặc <em>chưa chắc</em>; bài chưa chắc được gom vào khung "Cần ôn lại" để ôn đầu buổi sau.</p>
+      <p class="lead">Kiến thức được chia thành 26 bài nhỏ, xếp sẵn thành 16 buổi, mỗi buổi khoảng 1 giờ. Không cần biết trước về tối ưu hay thuật toán di truyền: buổi 1 bắt đầu từ các khái niệm nền, mỗi thuật toán được xem chạy trên ví dụ nhỏ trước khi đọc công thức. Mỗi bài có mục tiêu và các bước: đọc, bấm thử minh hoạ, tự làm trên giấy, tự kiểm tra. Học xong một bài, đánh dấu <em>hiểu rõ</em> hoặc <em>chưa chắc</em>; bài chưa chắc được gom vào khung "Cần ôn lại" để ôn đầu buổi sau.</p>
     </div>
     <div id="lh-sum"></div>
     <div id="lh-main"></div>
@@ -641,7 +732,7 @@
     <div class="band" style="padding-bottom:10px">
       <div class="kicker">Theo mục 7 của đề cương</div>
       <h1>Kế hoạch 13 tuần và việc cần làm</h1>
-      <p class="lead">Mỗi giai đoạn liệt kê việc cụ thể: đọc gì, tự làm ví dụ nào, cài đặt hàm nào, viết mục nào của báo cáo và sản phẩm cần có cuối giai đoạn. Đánh dấu để theo dõi tiến độ (lưu trên trình duyệt này). Phần tìm hiểu kiến thức (tuần 2–6) có thể học theo 14 buổi ở trang <a href="#hoc-theo-ngay">Học theo buổi</a>.</p>
+      <p class="lead">Mỗi giai đoạn liệt kê việc cụ thể: đọc gì, tự làm ví dụ nào, cài đặt hàm nào, viết mục nào của báo cáo và sản phẩm cần có cuối giai đoạn. Đánh dấu để theo dõi tiến độ (lưu trên trình duyệt này). Phần tìm hiểu kiến thức (tuần 2–6) có thể học theo 16 buổi ở trang <a href="#hoc-theo-ngay">Học theo buổi</a>.</p>
       <div class="readout" id="plan-total"></div>
       <div class="ctl"><button id="plan-reset">Xoá toàn bộ đánh dấu</button></div>
     </div>
@@ -689,6 +780,7 @@
 <script src="js/ga.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/demos.js"></script>
+<script src="js/demos2.js"></script>
 <script src="js/lab.js"></script>
 <script src="js/hoidap.js"></script>
 <script src="js/lichhoc.js"></script>
